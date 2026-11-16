@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>袁月明 · 日记 · 三里沟惠民网</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            width: 100%;
+            min-height: 100vh;
+            background-color: #0a0a0a;
+            font-family: "宋体", "SimSun", serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        body {
+            padding: 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 960px;
+            background-color: #0d0d0d;
+            border: 1px solid #4a1a1a;
+            box-shadow: 0 0 60px rgba(180, 0, 0, 0.05);
+            border-radius: 8px;
+            padding: 48px 52px;
+        }
+
+        .header-icon {
+            text-align: center;
+            font-size: 56px;
+            color: #7a2a2a;
+            margin-bottom: 6px;
+        }
+
+        .page-title {
+            text-align: center;
+            font-size: 32px;
+            font-family: "黑体", "SimHei", sans-serif;
+            color: #cc4444;
+            letter-spacing: 6px;
+            margin-bottom: 4px;
+        }
+
+        .page-sub {
+            text-align: center;
+            font-size: 15px;
+            color: #4a2a2a;
+            letter-spacing: 4px;
+            margin-bottom: 32px;
+            font-family: "宋体", "SimSun", serif;
+        }
+
+        /* ===== 填词区域 ===== */
+        .fill-area {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: nowrap;
+            margin-bottom: 16px;
+        }
+
+        .fill-area .slot {
+            width: 140px;
+            height: 56px;
+            background: #0a0000;
+            border: none;
+            border-bottom: 2px solid #2a0a0a;
+            text-align: center;
+            font-size: 22px;
+            font-family: "宋体", "SimSun", serif;
+            color: #aa4a4a;
+            outline: none;
+            transition: border-color 0.3s;
+            letter-spacing: 1px;
+        }
+
+        .fill-area .slot:focus {
+            border-bottom-color: #7a2a2a;
+        }
+
+        .fill-area .slot::placeholder {
+            color: #1a0a0a;
+            font-size: 14px;
+            letter-spacing: 2px;
+        }
+
+        .fill-area .and-text {
+            font-size: 22px;
+            font-weight: bold;
+            font-family: "黑体", "SimHei", sans-serif;
+            color: #aa4a4a;
+            letter-spacing: 6px;
+            padding: 0 8px;
+            flex-shrink: 0;
+        }
+
+        /* ===== 提示 ===== */
+        .hint-text {
+            text-align: center;
+            font-size: 14px;
+            color: #4a2a2a;
+            letter-spacing: 2px;
+            font-family: "宋体", "SimSun", serif;
+            margin-bottom: 20px;
+            font-style: italic;
+        }
+
+        /* ===== 错误提示 ===== */
+        .lock-error {
+            font-size: 14px;
+            color: #cc3333;
+            min-height: 28px;
+            text-align: center;
+            letter-spacing: 2px;
+            font-family: "宋体", "SimSun", serif;
+            margin-bottom: 10px;
+        }
+
+        /* ===== 按钮 ===== */
+        .lock-btn {
+            width: 100%;
+            background: #0a0000;
+            border: 1px solid #4a1a1a;
+            color: #8a3a3a;
+            padding: 16px;
+            font-size: 20px;
+            font-family: "黑体", "SimHei", sans-serif;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            letter-spacing: 8px;
+        }
+
+        .lock-btn:hover {
+            background: #1a0000;
+            border-color: #8a3a3a;
+            color: #cc4444;
+            box-shadow: 0 0 30px rgba(180, 0, 0, 0.06);
+        }
+
+        .lock-btn:active {
+            transform: scale(0.98);
+        }
+
+        .back-link {
+            display: block;
+            text-align: center;
+            margin-top: 18px;
+            font-size: 14px;
+            color: #4a2a2a;
+            text-decoration: none;
+            font-family: "宋体", "SimSun", serif;
+            letter-spacing: 2px;
+            transition: color 0.3s;
+        }
+
+        .back-link:hover {
+            color: #4a2a2a;
+        }
+
+        @media (max-width: 850px) {
+            .container {
+                padding: 32px 24px;
+                max-width: 100%;
+            }
+            .fill-area .slot {
+                width: 110px;
+                height: 50px;
+                font-size: 19px;
+            }
+            .fill-area .and-text {
+                font-size: 19px;
+                letter-spacing: 4px;
+            }
+        }
+
+        @media (max-width: 680px) {
+            .container {
+                padding: 24px 16px;
+            }
+            .fill-area {
+                gap: 8px;
+            }
+            .fill-area .slot {
+                width: 80px;
+                height: 44px;
+                font-size: 16px;
+            }
+            .fill-area .slot::placeholder {
+                font-size: 11px;
+            }
+            .fill-area .and-text {
+                font-size: 16px;
+                letter-spacing: 3px;
+                padding: 0 4px;
+            }
+            .page-title {
+                font-size: 24px;
+                letter-spacing: 4px;
+            }
+            .lock-btn {
+                font-size: 17px;
+                padding: 13px;
+                letter-spacing: 5px;
+            }
+        }
+
+        @media (max-width: 500px) {
+            .container {
+                padding: 18px 12px;
+            }
+            .fill-area {
+                gap: 4px;
+            }
+            .fill-area .slot {
+                width: 52px;
+                height: 38px;
+                font-size: 13px;
+            }
+            .fill-area .slot::placeholder {
+                font-size: 9px;
+            }
+            .fill-area .and-text {
+                font-size: 12px;
+                letter-spacing: 2px;
+                padding: 0 2px;
+            }
+            .page-title {
+                font-size: 18px;
+                letter-spacing: 2px;
+            }
+            .page-sub {
+                font-size: 12px;
+                margin-bottom: 20px;
+                letter-spacing: 2px;
+            }
+            .lock-btn {
+                font-size: 14px;
+                padding: 10px;
+                letter-spacing: 3px;
+            }
+            .hint-text {
+                font-size: 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+
+        <div class="header-icon">📖</div>
+        <div class="page-title">袁月明 · 日记</div>
+        <div class="page-sub">— 请输入密码解锁 —</div>
+
+        <div class="fill-area">
+            <input type="text" class="slot" id="slot1" placeholder="?" autofocus>
+            <input type="text" class="slot" id="slot2" placeholder="?">
+            <span class="and-text"> and </span>
+            <input type="text" class="slot" id="slot3" placeholder="?">
+            <input type="text" class="slot" id="slot4" placeholder="?">
+            <input type="text" class="slot" id="slot5" placeholder="?">
+        </div>
+
+        <div class="hint-text">— 全部小写 · 无空格 —</div>
+
+        <div class="lock-error" id="lockError"></div>
+
+        <button type="button" class="lock-btn" onclick="checkPassword()">解 锁</button>
+
+        <a href="result_black_yuanming.html" class="back-link">← 返回搜索结果</a>
+
+    </div>
+
+    <script src="pwd_config.js"></script>
+    <script>
+        var slots = ['slot1', 'slot2', 'slot3', 'slot4', 'slot5'];
+
+        slots.forEach(function(id, index) {
+            var input = document.getElementById(id);
+            input.addEventListener('keydown', function(e) {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    var next = document.getElementById(slots[index + 1]);
+                    if (next) {
+                        next.focus();
+                    } else {
+                        // 最后一个输入框按回车直接提交
+                        checkPassword();
+                    }
+                }
+                if (e.key === 'Backspace' && this.value === '') {
+                    var prev = document.getElementById(slots[index - 1]);
+                    if (prev) prev.focus();
+                }
+            });
+        });
+
+        function checkPassword() {
+    var s1 = document.getElementById('slot1').value.trim().toLowerCase();
+    var s2 = document.getElementById('slot2').value.trim().toLowerCase();
+    var s3 = document.getElementById('slot3').value.trim().toLowerCase();
+    var s4 = document.getElementById('slot4').value.trim().toLowerCase();
+    var s5 = document.getElementById('slot5').value.trim().toLowerCase();
+    var error = document.getElementById('lockError');
+
+    error.textContent = '';
+
+    if (s1 === '' || s2 === '' || s3 === '' || s4 === '' || s5 === '') {
+        error.textContent = '请完整填入所有空格';
+        return;
+    }
+
+    if (s1 === '玉' && s2 === '铃' && s3 === '袁' && s4 === '秋' && s5 === '风') {
+        window.location.href = 'easter_egg_fengling.html';
+        return;
+    }
+
+    if (s1 === decodePwd(PWD.DIARY_WORD1) &&
+        s2 === decodePwd(PWD.DIARY_WORD2) &&
+        s3 === decodePwd(PWD.DIARY_WORD3) &&
+        s4 === decodePwd(PWD.DIARY_WORD4) &&
+        s5 === decodePwd(PWD.DIARY_WORD5)) {
+        window.location.href = 'diary_content.html';
+    } else {
+        error.textContent = '密码错误，请重新输入';
+        document.getElementById('slot1').value = '';
+        document.getElementById('slot2').value = '';
+        document.getElementById('slot3').value = '';
+        document.getElementById('slot4').value = '';
+        document.getElementById('slot5').value = '';
+        document.getElementById('slot1').focus();
+    }
+}
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>三里沟惠民网</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            width: 100%;
+            min-height: 100vh;
+            background-color: #0a0a0a;
+            font-family: "宋体", "SimSun", serif;
+        }
+
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            padding: 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1400px;
+            min-height: 95vh;
+            background-color: #0d0d0d;
+            border: 1px solid #4a1a1a;
+            box-shadow: 0 0 60px rgba(180, 0, 0, 0.05);
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* ===== 顶部 ===== */
+        .header {
+            background-color: #0a0000;
+            color: #cc4444;
+            padding: 22px 40px 18px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            flex-wrap: wrap;
+            gap: 12px;
+            flex-shrink: 0;
+            border-bottom: 1px solid #2a0a0a;
+            position: relative;
+            z-index: 2;
+        }
+
+        .header-left {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .site-name {
+            font-size: 38px;
+            font-weight: bold;
+            font-family: "黑体", "SimHei", sans-serif;
+            letter-spacing: 8px;
+            color: #cc4444;
+        }
+
+        .site-sub {
+            font-size: 16px;
+            color: #7a2a2a;
+            letter-spacing: 5px;
+            margin-top: 4px;
+            font-family: "宋体", "SimSun", serif;
+        }
+
+        .header-search {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background-color: rgba(255, 255, 255, 0.03);
+            padding: 8px 14px 8px 18px;
+            border-radius: 4px;
+            border: 1px solid #2a0a0a;
+            flex-shrink: 0;
+            position: relative;
+            z-index: 3;
+        }
+
+        .header-search label {
+            color: #7a2a2a;
+            font-size: 18px;
+        }
+
+        .header-search input {
+            background: #0a0000;
+            border: none;
+            padding: 8px 14px;
+            font-size: 16px;
+            width: 240px;
+            font-family: "宋体", "SimSun", serif;
+            border-radius: 2px;
+            outline: none;
+            color: #aa4a4a;
+            border: 1px solid #2a0a0a;
+        }
+
+        .header-search input:focus {
+            border-color: #7a2a2a;
+        }
+
+        .header-search input::placeholder {
+            color: #3a1a1a;
+        }
+
+        .header-search button {
+            background: #0a0000;
+            border: 1px solid #2a0a0a;
+            color: #7a2a2a;
+            padding: 8px 22px;
+            font-size: 16px;
+            cursor: pointer;
+            font-family: "宋体", "SimSun", serif;
+            border-radius: 2px;
+            transition: all 0.15s;
+            position: relative;
+            z-index: 3;
+        }
+
+        .header-search button:hover {
+            background: #1a0000;
+            border-color: #7a2a2a;
+            color: #aa4a4a;
+        }
+
+        /* ===== 导航 ===== */
+        .nav {
+            background-color: #0a0000;
+            border-bottom: 2px solid #2a0a0a;
+            display: flex;
+            padding: 0 30px;
+            flex-wrap: wrap;
+            flex-shrink: 0;
+            position: relative;
+            z-index: 2;
+        }
+
+        .nav a {
+            padding: 14px 32px;
+            font-size: 17px;
+            color: #7a2a2a;
+            text-decoration: none;
+            font-family: "黑体", "SimHei", sans-serif;
+            border-right: 1px solid #2a0a0a;
+            transition: color 0.15s;
+            cursor: pointer;
+        }
+
+        .nav a:last-child {
+            border-right: none;
+        }
+
+        .nav a:hover {
+            color: #aa4a4a;
+        }
+
+        /* ===== 主体 ===== */
+        .main {
+            padding: 30px 40px 20px 40px;
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+            min-height: 400px;
+        }
+
+        .content-area {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 100%;
+            max-width: 860px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .doc-container {
+            width: 100%;
+            background: #0a0000;
+            border: 2px solid #2a0a0a;
+            border-radius: 4px;
+            padding: 40px 48px;
+        }
+
+        .doc-header {
+            text-align: center;
+            border-bottom: 2px solid #2a0a0a;
+            padding-bottom: 16px;
+            margin-bottom: 24px;
+        }
+
+        .doc-header .top-secret {
+            font-size: 14px;
+            color: #4a2a2a;
+            letter-spacing: 8px;
+            font-family: "黑体", "SimHei", sans-serif;
+            margin-bottom: 4px;
+        }
+
+        .doc-header h1 {
+            font-size: 24px;
+            font-family: "黑体", "SimHei", sans-serif;
+            color: #cc4444;
+            letter-spacing: 4px;
+        }
+
+        .doc-header .sub {
+            font-size: 14px;
+            color: #4a2a2a;
+            letter-spacing: 2px;
+            margin-top: 4px;
+        }
+
+        /* ===== 卡片网格 ===== */
+        .card-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .card-item {
+            background: #0a0000;
+            border: 1px solid #1a0a0a;
+            border-radius: 3px;
+            padding: 16px 20px;
+            transition: border-color 0.3s;
+        }
+
+        .card-item:hover {
+            border-color: #2a0a0a;
+        }
+
+        .card-item .card-text {
+            font-size: 15px;
+            color: #8a4a4a;
+            line-height: 1.9;
+            font-family: "宋体", "SimSun", serif;
+        }
+
+        .card-item .card-text .en {
+            color: #8a4a4a;
+            font-family: "宋体", "SimSun", serif;
+            font-size: 15px;
+        }
+
+        .card-item .card-text .highlight-en {
+            color: #8a4a4a;
+            font-family: "宋体", "SimSun", serif;
+            font-size: 15px;
+        }
+
+        /* ===== 提示 ===== */
+        .hint-box {
+            margin-top: 24px;
+            padding-top: 16px;
+            border-top: 1px solid #1a0a0a;
+            text-align: center;
+            font-size: 14px;
+            color: #3a2a2a;
+            letter-spacing: 2px;
+            font-family: "宋体", "SimSun", serif;
+        }
+
+        .hint-box .hint-highlight {
+            color: #5a3a3a;
+            letter-spacing: 3px;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 20px;
+            font-size: 14px;
+            color: #4a2a2a;
+            text-decoration: none;
+            font-family: "宋体", "SimSun", serif;
+            transition: color 0.15s;
+        }
+
+        .back-link:hover {
+            color: #8a4a4a;
+        }
+
+        /* ===== 底部 ===== */
+        .footer {
+            text-align: center;
+            color: #4a2a2a;
+            font-size: 14px;
+            border-top: 1px solid #2a0a0a;
+            padding: 16px 20px 10px 20px;
+            margin-top: 10px;
+            flex-shrink: 0;
+            letter-spacing: 1px;
+            position: relative;
+            z-index: 2;
+            background: rgba(10, 0, 0, 0.9);
+        }
+
+        .footer .update {
+            color: #2a0a0a;
+            font-size: 13px;
+        }
+
+        .progress {
+            font-size: 13px;
+            color: #4a2a2a;
+            letter-spacing: 1px;
+            font-family: "宋体", "SimSun", serif;
+        }
+
+        .progress .page-num {
+            color: #4a2a2a;
+            font-size: 13px;
+            font-family: "宋体", "SimHei", sans-serif;
+        }
+
+        .progress .page-total {
+            color: #2a0a0a;
+        }
+
+        @media (max-width: 700px) {
+            .doc-container {
+                padding: 28px 24px;
+            }
+            .main {
+                padding: 20px 24px 16px 24px;
+            }
+            .header-search input {
+                width: 160px;
+                font-size: 15px;
+            }
+            .card-item .card-text {
+                font-size: 14px;
+            }
+            .card-item .card-text .en {
+                font-size: 14px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .doc-container {
+                padding: 18px 14px;
+            }
+            .doc-header h1 {
+                font-size: 20px;
+            }
+            .card-item {
+                padding: 12px 14px;
+            }
+            .card-item .card-text {
+                font-size: 13px;
+            }
+            .card-item .card-text .en {
+                font-size: 13px;
+            }
+            .main {
+                padding: 14px 14px 12px 14px;
+            }
+            .header {
+                padding: 14px 16px 12px 16px;
+            }
+            .site-name {
+                font-size: 22px;
+                letter-spacing: 2px;
+            }
+            .header-search input {
+                width: 120px;
+                font-size: 14px;
+            }
+            .nav a {
+                padding: 8px 14px;
+                font-size: 13px;
+            }
+            .footer {
+                font-size: 12px;
+                padding: 12px 12px 8px 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+
+        <!-- ===== 顶部 ===== -->
+        <div class="header">
+            <div class="header-left">
+                <div class="site-name">三里沟惠民网</div>
+                <div class="site-sub">—— 服务三农 · 共建家园 ——</div>
+            </div>
+            <div class="header-search">
+                <label>🔍</label>
+                <input type="text" id="searchInput" placeholder="输入姓名/关键词...">
+                <button onclick="doSearch()">搜索</button>
+            </div>
+        </div>
+
+        <!-- ===== 导航 ===== -->
+        <div class="nav">
+            <a href="sanligou_black_yuanyueming.html">主页</a>
+            <a onclick="showClosed()">村务公开</a>
+            <a onclick="showClosed()">通知公告</a>
+            <a onclick="showClosed()">便民服务</a>
+            <a onclick="showClosed()">历史档案</a>
+        </div>
+
+        <!-- ===== 主体 ===== -->
+        <div class="main">
+            <div class="content-area">
+                <div class="doc-container">
+
+                    <div class="doc-header">
+                        <div class="top-secret">◆ 绝 密 ◆</div>
+                        <h1>骸骨身份鉴定报告</h1>
+                        <div class="sub">编号：SLG-FOR-1999-004 · 1999年5月</div>
+                    </div>
+
+                    <div class="card-grid">
+
+                        <div class="card-item">
+                            <div class="card-text">
+                                经法医鉴定，水库出水口发现的异物确认为人体骨骼碎片。本次鉴定[judgment]的主要依据为牙齿记录与DNA序列比对。
+                            </div>
+                        </div>
+
+                        <div class="card-item">
+                            <div class="card-text">
+                                在进一步检验[upon]中，确认该遗骸与失踪人员档案高度吻合。牙齿磨损程度及骨骼愈合特征均指向同一身份。
+                            </div>
+                        </div>
+
+                        <div class="card-item">
+                            <div class="card-text">
+                                最终确认对象[subject]身份为：袁月明，女性，1980年生。该结论经三名法医独立复核，意见一致。
+                            </div>
+                        </div>
+
+                        <div class="card-item">
+                            <div class="card-text">
+                                然而，该调查于1999年4月被村委会单方面中止[termination]。所有相关证据随即被封存，不得进一步调阅。
+                            </div>
+                        </div>
+
+                        <div class="card-item">
+                            <div class="card-text">
+                                所有调查档案[investigation]已被封存归档，存放于村委会档案室，未经特别许可不得查阅。
+                            </div>
+                        </div>
+
+                        <div class="card-item">
+                            <div class="card-text">
+                                案件[case]状态：已结案，不再复查。案件记录显示，上级公安机关未介入调查。
+                            </div>
+                        </div>
+
+                        <div class="card-item">
+                            <div class="card-text">
+                                案件记录的访问权限已被永久限制[expired]。任何调阅申请均被驳回，未注明理由。
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <div class="hint-box">
+                        <span class="hint-highlight">Hint: Look At The English Words</span>
+                    </div>
+
+                    <div style="text-align:center;margin-top:16px;">
+                        <a href="yiwu_report_black.html" class="back-link">← 返回异物鉴定报告</a>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== 底部 ===== -->
+        <div class="footer">
+            <div class="progress">
+                <span class="page-num">30</span>
+                <span class="page-total">/ 36. 三里沟惠民网 · 档案系统</span>
+            </div>
+            <div style="margin-top:6px;">
+                本网站由三里沟村村委会主办
+                <br>
+                <span class="update">最后更新：2013年6月</span>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="black_search_config.js"></script>
+    <script>
+        function doSearch() {
+            var input = document.getElementById('searchInput');
+            var keyword = input.value.trim();
+
+            if (keyword === '') {
+                alert('请输入关键词');
+                return;
+            }
+
+            if (blackSearchMap[keyword]) {
+                window.location.href = blackSearchMap[keyword];
+            } else {
+                window.location.href = 'no_result_black.html?q=' + encodeURIComponent(keyword);
+            }
+        }
+
+        document.getElementById('searchInput').addEventListener('keydown', function(e) {
+            if (e.key === 'Enter') {
+                doSearch();
+            }
+        });
+
+        function showClosed() {
+            alert('该栏目内容已封存，暂无法查看。');
+        }
+    </script>
+
+</body>
+</html>

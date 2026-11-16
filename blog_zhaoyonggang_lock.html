@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>赵永刚的博客 · 三里沟村跟我一起光腚跑的兄弟们</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            width: 100%;
+            min-height: 100vh;
+            background-color: #e8e4de;
+            font-family: "宋体", "SimSun", serif;
+        }
+
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            padding: 20px;
+        }
+
+        .blog-container {
+            width: 100%;
+            max-width: 820px;
+            background-color: #ffffff;
+            box-shadow: 0 4px 24px rgba(0, 0, 0, 0.08);
+            border-radius: 6px;
+            padding: 40px 48px;
+            font-family: "宋体", "SimSun", serif;
+        }
+
+        .blog-header {
+            text-align: center;
+            border-bottom: 2px solid #e6e0d8;
+            padding-bottom: 20px;
+            margin-bottom: 24px;
+        }
+
+        .blog-header .blog-title {
+            font-size: 24px;
+            font-family: "黑体", "SimHei", sans-serif;
+            color: #2c2c2c;
+            letter-spacing: 2px;
+        }
+
+        .blog-header .blog-sub {
+            font-size: 14px;
+            color: #9a8e82;
+            margin-top: 4px;
+            font-family: "宋体", "SimSun", serif;
+        }
+
+        .blog-body {
+            font-size: 15px;
+            color: #2c2c2c;
+            line-height: 1.9;
+        }
+
+        .blog-body .lock-icon {
+            text-align: center;
+            font-size: 56px;
+            margin: 24px 0 12px 0;
+            color: #b0a69a;
+        }
+
+        .blog-body .lock-title {
+            text-align: center;
+            font-size: 18px;
+            font-family: "黑体", "SimHei", sans-serif;
+            color: #5a4a3a;
+            margin-bottom: 8px;
+        }
+
+        .blog-body .lock-desc {
+            text-align: center;
+            font-size: 14px;
+            color: #9a8e82;
+            font-family: "宋体", "SimSun", serif;
+            margin-bottom: 4px;
+        }
+
+        .blog-body .lock-hint {
+            text-align: center;
+            font-size: 13px;
+            color: #b0a69a;
+            font-family: "宋体", "SimSun", serif;
+            margin-top: 4px;
+        }
+
+        .blog-body p {
+            text-indent: 2em;
+            margin-bottom: 12px;
+        }
+
+        .blog-footer {
+            margin-top: 32px;
+            padding-top: 20px;
+            border-top: 2px solid #e6e0d8;
+            text-align: center;
+        }
+
+        .blog-footer .back-link {
+            display: inline-block;
+            font-size: 14px;
+            color: #7a8f85;
+            text-decoration: none;
+            font-family: "宋体", "SimSun", serif;
+            padding: 6px 18px;
+            border: 1px solid #d0ddd6;
+            border-radius: 3px;
+            transition: background 0.15s;
+        }
+
+        .blog-footer .back-link:hover {
+            background: #f3f6f4;
+            text-decoration: none;
+        }
+
+        .progress {
+            font-size: 13px;
+            color: #b0a69a;
+            letter-spacing: 1px;
+            font-family: "宋体", "SimSun", serif;
+            margin-top: 16px;
+            text-align: center;
+        }
+
+        .progress .page-num {
+            color: #b0a69a;
+            font-size: 13px;
+            font-family: "宋体", "SimHei", sans-serif;
+        }
+
+        .progress .page-total {
+            color: #c8c0b6;
+        }
+
+        @media (max-width: 700px) {
+            body {
+                padding: 12px;
+            }
+            .blog-container {
+                padding: 24px 20px;
+            }
+            .blog-header .blog-title {
+                font-size: 20px;
+            }
+            .blog-body {
+                font-size: 14px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .blog-container {
+                padding: 16px 14px;
+            }
+            .blog-header .blog-title {
+                font-size: 17px;
+            }
+            .blog-body {
+                font-size: 13px;
+            }
+            .blog-body .lock-icon {
+                font-size: 40px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="blog-container">
+
+        <div class="blog-header">
+            <div class="blog-title">赵永刚的博客</div>
+        </div>
+
+        <div class="blog-body">
+
+            <div class="lock-icon">🔒</div>
+            <div class="lock-title">此博客目前无访问权限</div>
+            <div class="lock-desc">该博客设置为仅限好友可见，当前无法查看其内容。</div>
+            <div class="lock-hint">试试直接搜搜他吧</div>
+
+        </div>
+
+        <div class="blog-footer">
+            <a href="result_xiaoyang.html" class="back-link">← 返回搜索结果</a>
+            <div class="progress">
+                <span class="page-num">15</span>
+                <span class="page-total">/ 36. 三里沟惠民网 · 档案系统</span>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="search_config.js"></script>
+    <script>
+        function doSearch() {
+            var input = document.getElementById('searchInput');
+            if (!input) return;
+            var keyword = input.value.trim();
+
+            if (keyword === '') {
+                alert('请输入关键词');
+                return;
+            }
+
+            if (searchMap[keyword]) {
+                window.location.href = searchMap[keyword];
+            } else {
+                window.location.href = 'no_result.html?q=' + encodeURIComponent(keyword);
+            }
+        }
+
+        document.addEventListener('keydown', function(e) {
+            var input = document.getElementById('searchInput');
+            if (e.key === 'Enter' && input && document.activeElement === input) {
+                doSearch();
+            }
+        });
+    </script>
+
+</body>
+</html>

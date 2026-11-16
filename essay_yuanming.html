@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>我眼中的三里沟 · 三里沟惠民网</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            width: 100%;
+            min-height: 100vh;
+            background-color: #d6dcd9;
+            font-family: "宋体", "SimSun", serif;
+        }
+
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            padding: 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1400px;
+            min-height: 95vh;
+            background-color: #ffffff;
+            border: 1px solid #7a9c8c;
+            box-shadow: 0 0 30px rgba(0, 0, 0, 0.12);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .header {
+            background-color: #1a3c5e;
+            color: #ffffff;
+            padding: 22px 40px 18px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            flex-wrap: wrap;
+            gap: 12px;
+            flex-shrink: 0;
+        }
+
+        .header-left {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .site-name {
+            font-size: 38px;
+            font-weight: bold;
+            font-family: "黑体", "SimHei", sans-serif;
+            letter-spacing: 8px;
+            color: #ffffff;
+        }
+
+        .site-sub {
+            font-size: 16px;
+            color: #b8d0dd;
+            letter-spacing: 5px;
+            margin-top: 4px;
+            font-family: "宋体", "SimSun", serif;
+        }
+
+        .header-search {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background-color: rgba(255, 255, 255, 0.10);
+            padding: 8px 14px 8px 18px;
+            border-radius: 4px;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            flex-shrink: 0;
+        }
+
+        .header-search label {
+            color: #c0d8e6;
+            font-size: 18px;
+        }
+
+        .header-search input {
+            background: rgba(255, 255, 255, 0.88);
+            border: none;
+            padding: 8px 14px;
+            font-size: 16px;
+            width: 240px;
+            font-family: "宋体", "SimSun", serif;
+            border-radius: 2px;
+            outline: none;
+        }
+
+        .header-search input:focus {
+            background: #ffffff;
+        }
+
+        .header-search button {
+            background: #b8a88a;
+            border: none;
+            color: #ffffff;
+            padding: 8px 22px;
+            font-size: 16px;
+            cursor: pointer;
+            font-family: "宋体", "SimSun", serif;
+            border-radius: 2px;
+            transition: background 0.15s;
+        }
+
+        .header-search button:hover {
+            background: #a08b6e;
+        }
+
+        .nav {
+            background-color: #eef3f0;
+            border-bottom: 2px solid #b8cbc0;
+            display: flex;
+            padding: 0 30px;
+            flex-wrap: wrap;
+            flex-shrink: 0;
+        }
+
+        .nav a {
+            padding: 14px 32px;
+            font-size: 17px;
+            color: #1a3c5e;
+            text-decoration: none;
+            font-family: "黑体", "SimHei", sans-serif;
+            border-right: 1px solid #d0ddd6;
+            transition: background 0.15s;
+            cursor: pointer;
+        }
+
+        .nav a:last-child {
+            border-right: none;
+        }
+
+        .nav a:hover {
+            background-color: #d6e3dc;
+        }
+
+        .main {
+            padding: 30px 40px 20px 40px;
+            flex: 1;
+        }
+
+        .doc-container {
+            max-width: 820px;
+            margin: 0 auto;
+            background: #fafbf9;
+            border: 1px solid #d0ddd6;
+            padding: 40px 48px;
+            border-radius: 4px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+            font-family: "宋体", "SimSun", serif;
+        }
+
+        .doc-header {
+            text-align: center;
+            border-bottom: 2px solid #1a3c5e;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+        }
+
+        .doc-header h1 {
+            font-size: 22px;
+            font-family: "黑体", "SimHei", sans-serif;
+            color: #1a3c5e;
+            letter-spacing: 2px;
+        }
+
+        .doc-header .sub {
+            font-size: 14px;
+            color: #7a8f85;
+            margin-top: 4px;
+        }
+
+        .doc-body {
+            font-size: 15px;
+            color: #222;
+            line-height: 1.9;
+        }
+
+        .doc-body .essay-title {
+            text-align: center;
+            font-size: 20px;
+            font-weight: bold;
+            font-family: "黑体", "SimHei", sans-serif;
+            color: #1a3c5e;
+            margin-bottom: 4px;
+            text-indent: 0;
+        }
+
+        .doc-body .essay-meta {
+            text-align: center;
+            font-size: 14px;
+            color: #7a8f85;
+            margin-bottom: 20px;
+            text-indent: 0;
+        }
+
+        .doc-body p {
+            text-indent: 2em;
+            margin-bottom: 12px;
+        }
+
+        .doc-footer {
+            margin-top: 24px;
+            padding-top: 16px;
+            border-top: 1px solid #d0ddd6;
+            font-size: 13px;
+            color: #7a8f85;
+            text-align: center;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 20px;
+            font-size: 14px;
+            color: #1a3c5e;
+            text-decoration: none;
+            font-family: "宋体", "SimSun", serif;
+        }
+
+        .back-link:hover {
+            text-decoration: underline;
+        }
+
+        .footer {
+            text-align: center;
+            color: #7a8f85;
+            font-size: 14px;
+            border-top: 1px solid #d0ddd6;
+            padding: 16px 20px 10px 20px;
+            margin-top: 20px;
+            flex-shrink: 0;
+            letter-spacing: 1px;
+        }
+
+        .footer .update {
+            color: #b0bdb5;
+            font-size: 13px;
+        }
+
+        .progress {
+            font-size: 13px;
+            color: #7a8f85;
+            letter-spacing: 1px;
+            font-family: "宋体", "SimSun", serif;
+        }
+
+        .progress .page-num {
+            color: #7a8f85;
+            font-size: 13px;
+            font-family: "宋体", "SimHei", sans-serif;
+        }
+
+        .progress .page-total {
+            color: #b0bdb5;
+        }
+
+        @media (max-width: 900px) {
+            .header {
+                padding: 18px 24px 14px 24px;
+            }
+            .site-name {
+                font-size: 28px;
+                letter-spacing: 4px;
+            }
+            .header-search input {
+                width: 160px;
+                font-size: 15px;
+            }
+            .main {
+                padding: 20px 24px 16px 24px;
+            }
+            .nav a {
+                padding: 10px 20px;
+                font-size: 15px;
+            }
+            .doc-container {
+                padding: 28px 24px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 10px;
+            }
+            .header {
+                flex-direction: column;
+                align-items: stretch;
+                padding: 14px 16px 12px 16px;
+            }
+            .header-search {
+                width: 100%;
+            }
+            .header-search input {
+                flex: 1;
+                width: auto;
+            }
+            .site-name {
+                font-size: 22px;
+                letter-spacing: 2px;
+            }
+            .site-sub {
+                font-size: 13px;
+                letter-spacing: 2px;
+            }
+            .nav {
+                padding: 0 10px;
+            }
+            .nav a {
+                padding: 8px 14px;
+                font-size: 13px;
+                border-right: none;
+            }
+            .main {
+                padding: 14px 14px 12px 14px;
+            }
+            .doc-container {
+                padding: 18px 14px;
+            }
+            .doc-header h1 {
+                font-size: 18px;
+            }
+            .doc-body {
+                font-size: 14px;
+            }
+            .doc-body .essay-title {
+                font-size: 17px;
+            }
+            .footer {
+                font-size: 12px;
+                padding: 12px 12px 8px 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+
+        <div class="header">
+            <div class="header-left">
+                <div class="site-name">三里沟惠民网</div>
+                <div class="site-sub">—— 服务三农 · 共建家园 ——</div>
+            </div>
+            <div class="header-search">
+                <label>🔍</label>
+                <input type="text" id="searchInput" placeholder="输入姓名/关键词...">
+                <button onclick="doSearch()">搜索</button>
+            </div>
+        </div>
+
+        <div class="nav">
+            <a href="sanligou_white.html">主页</a>
+            <a onclick="showClosed()">村务公开</a>
+            <a onclick="showClosed()">通知公告</a>
+            <a onclick="showClosed()">便民服务</a>
+            <a href="history.html">历史档案</a>
+        </div>
+
+        <div class="main">
+
+            <div class="doc-container">
+
+                <div class="doc-header">
+                    <h1>学生作文 · 档案</h1>
+                    <div class="sub">1994年 · 三里沟镇中学</div>
+                </div>
+
+                <div class="doc-body">
+
+                    <div class="essay-title">我眼中的三里沟</div>
+                    <div class="essay-meta">—— 袁月明 · 初三年级 ——</div>
+
+                    <p>三里沟，我是在这里长大的。</p>
+
+                    <p>村子不大，从东头走到西头也就十多分钟。村口有一棵老槐树，树冠撑得很大，夏天的时候树荫能把半条路遮住。村里的老人喜欢在树下坐着，摇着蒲扇聊天，小孩子在树底下跑来跑去。</p>
+
+                    <p>我小时候也常在那棵树下玩。后来上了学，每次从镇上回来，远远看到那棵槐树，就知道到家了。</p>
+
+                    <p>村里有一条小河，水不深，夏天的时候能看到河底的石子。河上有座石桥，不知道是什么时候修的，桥面上磨得很光滑。我奶奶说，她年轻的时候这座桥就在了。我觉得三里沟最安静的时候就是傍晚，太阳下山，田里的活收工了，家家户户飘出炊烟，空气里有柴火的味道。那种味道说不清楚，但每次闻到，都觉得安心。</p>
+
+                    <p>学校在村子东边，是一排平房。窗户不大，课桌是木头的，用了好多年了，桌面上坑坑洼洼的，写字的时候要垫一张纸。但我不觉得这有什么不好。我就是在那里学会了认字，学会了写字，学会了读一篇又一篇课文。</p>
+
+                    <p>语文老师说过一句话，我记到现在。他说：写作不是编故事，是把你看到的东西、感受到的东西，用你自己的话说出来。我那时候不太懂，后来慢慢明白了。</p>
+
+                    <p>三里沟有很多东西值得写。山、河、树、桥，还有那些住在村子里的人。我想把他们都记下来，留到以后还能看。</p>
+
+                    <p>我不知道以后会不会离开三里沟，但不管走到哪，我都会记得这里。记得槐树下的影子，记得小河的水声，记得傍晚的炊烟。</p>
+
+                    <p>这就是我眼中的三里沟。</p>
+
+                </div>
+
+                <div class="doc-footer">
+                    — 档案编号：SLG-1994-013 · 共1页 —
+                </div>
+
+                <div style="text-align:center;margin-top:16px;">
+                    <a href="result_yuanming.html" class="back-link">← 返回搜索结果</a>
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="footer">
+            <div class="progress">
+                <span class="page-num">12</span>
+                <span class="page-total">/ 36. 三里沟惠民网 · 档案系统</span>
+            </div>
+            <div style="margin-top:6px;">
+                本网站由三里沟村村委会主办
+                <br>
+                <span class="update">最后更新：2013年6月</span>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="search_config.js"></script>
+    <script>
+        function showClosed() {
+            alert('该板块已关闭，暂无法查看。');
+        }
+
+        function doSearch() {
+            var input = document.getElementById('searchInput');
+            var keyword = input.value.trim();
+
+            if (keyword === '') {
+                alert('请输入关键词');
+                return;
+            }
+
+            if (searchMap[keyword]) {
+                window.location.href = searchMap[keyword];
+            } else {
+                window.location.href = 'no_result.html?q=' + encodeURIComponent(keyword);
+            }
+        }
+
+        document.getElementById('searchInput').addEventListener('keydown', function(e) {
+            if (e.key === 'Enter') {
+                doSearch();
+            }
+        });
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>赵永刚的博客 · 主页</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            width: 100%;
+            min-height: 100vh;
+            background-color: #e8e4de;
+            font-family: "宋体", "SimSun", serif;
+        }
+
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            padding: 20px;
+        }
+
+        .blog-container {
+            width: 100%;
+            max-width: 820px;
+            background-color: #ffffff;
+            box-shadow: 0 4px 24px rgba(0, 0, 0, 0.08);
+            border-radius: 6px;
+            padding: 40px 48px;
+            font-family: "宋体", "SimSun", serif;
+        }
+
+        .blog-header {
+            text-align: center;
+            border-bottom: 2px solid #e6e0d8;
+            padding-bottom: 16px;
+            margin-bottom: 24px;
+        }
+
+        .blog-header .blog-title {
+            font-size: 26px;
+            font-family: "黑体", "SimHei", sans-serif;
+            color: #2c2c2c;
+            letter-spacing: 4px;
+        }
+
+        .blog-body {
+            font-size: 15px;
+            color: #2c2c2c;
+            line-height: 1.9;
+        }
+
+        /* ===== 区域标题 ===== */
+        .section-title {
+            font-size: 16px;
+            font-weight: bold;
+            font-family: "黑体", "SimHei", sans-serif;
+            color: #2c2c2c;
+            margin-bottom: 12px;
+            border-bottom: 1px solid #e6e0d8;
+            padding-bottom: 6px;
+        }
+
+        .section-divider {
+            height: 1px;
+            background: #e6e0d8;
+            margin: 28px 0 24px 0;
+        }
+
+        /* ===== Public 区 ===== */
+        .post-item {
+            padding: 10px 0;
+            border-bottom: 1px dashed #ece8e2;
+        }
+
+        .post-item:last-child {
+            border-bottom: none;
+        }
+
+        .post-item .post-title {
+            font-weight: bold;
+            color: #1a3c5e;
+            font-size: 15px;
+        }
+
+        .post-item .post-meta {
+            font-size: 12px;
+            color: #b0a69a;
+            margin-left: 8px;
+        }
+
+        .post-item .post-excerpt {
+            font-size: 14px;
+            color: #5a4a3a;
+            margin-top: 2px;
+            padding-left: 4px;
+        }
+
+        /* ===== Private 区 ===== */
+        .private-area {
+            background: #f7f5f2;
+            border: 1px solid #e0d8d0;
+            border-radius: 6px;
+            padding: 24px 28px;
+            margin-top: 4px;
+            text-align: center;
+        }
+
+        .private-area .lock-icon {
+            font-size: 40px;
+            color: #b0a69a;
+            cursor: pointer;
+            user-select: none;
+            transition: all 0.3s ease;
+            display: inline-block;
+        }
+
+        .private-area .lock-icon:hover {
+            color: #8a7a6a;
+            transform: scale(1.05);
+        }
+
+        .private-area .lock-label {
+            font-size: 14px;
+            color: #9a8e82;
+            margin-top: 6px;
+            font-family: "宋体", "SimSun", serif;
+        }
+
+        .private-area .lock-hint {
+            font-size: 12px;
+            color: #c8c0b6;
+            margin-top: 2px;
+            font-family: "宋体", "SimSun", serif;
+        }
+
+        .private-area .private-content {
+            display: none;
+            text-align: left;
+            font-size: 14px;
+            color: #2c2c2c;
+            line-height: 1.8;
+            margin-top: 16px;
+            padding-top: 16px;
+            border-top: 1px solid #e0d8d0;
+        }
+
+        .private-area .private-content.show {
+            display: block;
+        }
+
+        .private-area .private-content .highlight-yang {
+            font-weight: bold;
+            color: #b05a4a;
+        }
+
+        .private-area .private-content p {
+            text-indent: 2em;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        .private-area .private-content .post-meta-small {
+            font-size: 12px;
+            color: #b0a69a;
+            text-indent: 0;
+            margin-top: 8px;
+        }
+
+        /* ===== 弹窗 ===== */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.45);
+            z-index: 999;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-overlay.show {
+            display: flex;
+        }
+
+        .modal-box {
+            background: #ffffff;
+            border-radius: 8px;
+            padding: 32px 36px;
+            max-width: 400px;
+            width: 90%;
+            box-shadow: 0 8px 40px rgba(0, 0, 0, 0.20);
+            text-align: center;
+        }
+
+        .modal-box .modal-title {
+            font-size: 18px;
+            font-family: "黑体", "SimHei", sans-serif;
+            color: #2c2c2c;
+            margin-bottom: 6px;
+        }
+
+        .modal-box .modal-hint {
+            font-size: 14px;
+            color: #7a8f85;
+            margin-bottom: 16px;
+        }
+
+        .modal-box input {
+            width: 100%;
+            padding: 10px 14px;
+            font-size: 16px;
+            border: 1px solid #d0c8be;
+            border-radius: 4px;
+            outline: none;
+            font-family: "宋体", "SimSun", serif;
+            text-align: center;
+            transition: border-color 0.3s;
+        }
+
+        .modal-box input:focus {
+            border-color: #b0a69a;
+        }
+
+        .modal-box .modal-error {
+            font-size: 13px;
+            color: #b05a4a;
+            min-height: 24px;
+            margin-top: 8px;
+        }
+
+        .modal-box .modal-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 12px;
+            justify-content: center;
+        }
+
+        .modal-box .modal-actions button {
+            padding: 8px 28px;
+            font-size: 15px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-family: "宋体", "SimSun", serif;
+            transition: background 0.15s;
+        }
+
+        .modal-box .modal-actions .btn-confirm {
+            background: #b0a69a;
+            color: #ffffff;
+        }
+
+        .modal-box .modal-actions .btn-confirm:hover {
+            background: #9a8e82;
+        }
+
+        .modal-box .modal-actions .btn-cancel {
+            background: #ece8e2;
+            color: #5a4a3a;
+        }
+
+        .modal-box .modal-actions .btn-cancel:hover {
+            background: #e0d8d0;
+        }
+
+        .blog-footer {
+            margin-top: 32px;
+            padding-top: 20px;
+            border-top: 2px solid #e6e0d8;
+            text-align: center;
+        }
+
+        .blog-footer .back-link {
+            display: inline-block;
+            font-size: 14px;
+            color: #7a8f85;
+            text-decoration: none;
+            font-family: "宋体", "SimSun", serif;
+            padding: 6px 18px;
+            border: 1px solid #d0ddd6;
+            border-radius: 3px;
+            transition: background 0.15s;
+        }
+
+        .blog-footer .back-link:hover {
+            background: #f3f6f4;
+            text-decoration: none;
+        }
+
+        .progress {
+            font-size: 13px;
+            color: #b0a69a;
+            letter-spacing: 1px;
+            font-family: "宋体", "SimSun", serif;
+            margin-top: 16px;
+            text-align: center;
+        }
+
+        .progress .page-num {
+            color: #b0a69a;
+            font-size: 13px;
+            font-family: "宋体", "SimHei", sans-serif;
+        }
+
+        .progress .page-total {
+            color: #c8c0b6;
+        }
+
+        @media (max-width: 700px) {
+            body {
+                padding: 12px;
+            }
+            .blog-container {
+                padding: 24px 20px;
+            }
+            .blog-header .blog-title {
+                font-size: 20px;
+            }
+            .private-area {
+                padding: 18px 16px;
+            }
+            .modal-box {
+                padding: 24px 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .blog-container {
+                padding: 16px 14px;
+            }
+            .blog-header .blog-title {
+                font-size: 17px;
+            }
+            .post-item .post-title {
+                font-size: 14px;
+            }
+            .post-item .post-excerpt {
+                font-size: 13px;
+            }
+            .private-area .private-content p {
+                font-size: 13px;
+            }
+            .private-area .lock-icon {
+                font-size: 32px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="blog-container">
+
+        <div class="blog-header">
+            <div class="blog-title">赵永刚的博客</div>
+        </div>
+
+        <div class="blog-body">
+
+            <!-- ===== Public 区 ===== -->
+            <div class="section-title">📝 碎碎念</div>
+
+            <div class="post-item">
+                <span class="post-title">又调了一个月的参数</span>
+                <span class="post-meta">2024年9月10日</span>
+                <div class="post-excerpt">做AI这行就是每天跟参数较劲。调好了不一定是你的功劳，调不好一定是你的锅。</div>
+            </div>
+
+            <div class="post-item">
+                <span class="post-title">颈椎又不行了</span>
+                <span class="post-meta">2024年8月24日</span>
+                <div class="post-excerpt">久坐真不是人干的事。今天去推拿，师傅说我颈椎快成直的了，得少看点屏幕。我看悬。</div>
+            </div>
+
+            <div class="post-item">
+                <span class="post-title">三里沟的梦</span>
+                <span class="post-meta">2024年7月15日</span>
+                <div class="post-excerpt">昨晚又梦到三里沟了。梦到水库边上的泥巴路，梦到那棵老槐树。醒来半天没缓过来。</div>
+            </div>
+
+            <div class="post-item">
+                <span class="post-title">代码写多了脑子会变直</span>
+                <span class="post-meta">2024年6月3日</span>
+                <div class="post-excerpt">跟人吵架吵不过的时候就想，要不我给他写个bug吧。想了想算了，不跟产品经理一般见识。</div>
+            </div>
+
+            <div class="post-item">
+                <span class="post-title">又加班了</span>
+                <span class="post-meta">2024年5月28日</span>
+                <div class="post-excerpt">凌晨两点，办公室就剩我一个。窗外的路灯比三里沟的月光冷多了。</div>
+            </div>
+
+            <!-- ===== 分割线 ===== -->
+            <div class="section-divider"></div>
+
+            <!-- ===== Private 区 ===== -->
+            <div class="section-title">🔒 私密文章</div>
+
+            <div class="private-area">
+                <div class="lock-icon" id="lockIcon" title="点击输入密钥">🔒</div>
+                <div class="lock-label">点击解锁</div>
+
+                <div class="private-content" id="privateContent">
+                    <p style="font-weight:bold;text-indent:0;color:#5a4a3a;font-size:14px;margin-bottom:4px;">📝 三里沟跟我一起光腚跑的兄弟们</p>
+
+                    <p>我初中毕业就离开三里沟了，再也没回去过。不是说不想回去，是回去了也不知道该见谁。</p>
+
+                    <p>三年前半夜睡不着，突然想起小时候的事，爬起来写了这篇。</p>
+
+                    <p>那时候村里的小孩都是一起光腚长大的。二狗、刚子、<span class="highlight-yang">袁阳</span>那小子，还有我弟。每天放学就往水库那边跑。</p>
+
+                    <p><span class="highlight-yang">袁阳</span>这小子最傻。有一回跟我们吹牛，说他要下水给我们抓鱼。结果一下去就踩空了，水直接没过头顶。幸亏二狗他哥路过，衣服都没脱就跳下去给他拽上来了。</p>
+
+                    <p>上来之后他脸白得像张纸，坐在岸边一句话不说。第二天他又笑嘻嘻地来了，跟没事人一样。</p>
+
+                    <p>后来我离开了三里沟，听说他后来考上了大学，再后来就没什么消息了。</p>
+
+                    <p class="post-meta-small">—— 写于2021年9月 · 仅好友可见 ——</p>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="blog-footer">
+            <a href="result_zhaoyonggang.html" class="back-link">← 返回搜索结果</a>
+            <div class="progress">
+                <span class="page-num">16</span>
+                <span class="page-total">/ 36. 三里沟惠民网 · 档案系统</span>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- ===== 弹窗 ===== -->
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal-box">
+            <div class="modal-title">🔑 输入密钥</div>
+            <div class="modal-hint">提示：我爸叫啥</div>
+            <input type="text" id="modalInput" placeholder="请输入汉字" autofocus>
+            <div class="modal-error" id="modalError"></div>
+            <div class="modal-actions">
+                <button class="btn-confirm" onclick="confirmPassword()">解锁</button>
+                <button class="btn-cancel" onclick="closeModal()">取消</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="search_config.js"></script>
+    <script>
+        // ===== 打开弹窗 =====
+        document.getElementById('lockIcon').addEventListener('click', function() {
+            document.getElementById('modalOverlay').classList.add('show');
+            document.getElementById('modalInput').value = '';
+            document.getElementById('modalError').textContent = '';
+            setTimeout(function() {
+                document.getElementById('modalInput').focus();
+            }, 100);
+        });
+
+        // ===== 关闭弹窗 =====
+        function closeModal() {
+            document.getElementById('modalOverlay').classList.remove('show');
+        }
+
+        // ===== 点击背景关闭 =====
+        document.getElementById('modalOverlay').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeModal();
+            }
+        });
+
+        // ===== 确认密码 =====
+        function confirmPassword() {
+            var input = document.getElementById('modalInput');
+            var error = document.getElementById('modalError');
+            var val = input.value.trim();
+
+            if (val === '') {
+                error.textContent = '请输入密码';
+                return;
+            }
+
+            if (val === '赵大勇') {
+                document.getElementById('privateContent').classList.add('show');
+                document.getElementById('lockIcon').textContent = '🔓';
+                document.querySelector('.private-area .lock-label').textContent = '已解锁';
+                document.querySelector('.private-area .lock-hint').textContent = '✓ 密钥正确';
+                closeModal();
+                document.getElementById('lockIcon').style.cursor = 'default';
+                document.getElementById('lockIcon').style.opacity = '0.6';
+                document.getElementById('lockIcon').onclick = function() {};
+            } else {
+                error.textContent = '❌ 密钥错误，请重试';
+                input.value = '';
+                input.focus();
+            }
+        }
+
+        // ===== 回车触发确认 =====
+        document.getElementById('modalInput').addEventListener('keydown', function(e) {
+            if (e.key === 'Enter') {
+                confirmPassword();
+            }
+        });
+
+        // ===== 搜索功能 =====
+        function doSearch() {
+            var input = document.getElementById('searchInput');
+            if (!input) return;
+            var keyword = input.value.trim();
+
+            if (keyword === '') {
+                alert('请输入关键词');
+                return;
+            }
+
+            if (searchMap[keyword]) {
+                window.location.href = searchMap[keyword];
+            } else {
+                window.location.href = 'no_result.html?q=' + encodeURIComponent(keyword);
+            }
+        }
+
+        document.addEventListener('keydown', function(e) {
+            var input = document.getElementById('searchInput');
+            if (e.key === 'Enter' && input && document.activeElement === input) {
+                doSearch();
+            }
+        });
+    </script>
+
+</body>
+</html>

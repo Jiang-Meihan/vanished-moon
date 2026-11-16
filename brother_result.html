@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>袁阳 · 高考录取结果 · 三里沟惠民网</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            width: 100%;
+            min-height: 100vh;
+            background-color: #0a0a0a;
+            font-family: "宋体", "SimSun", serif;
+        }
+
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            padding: 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1400px;
+            min-height: 95vh;
+            background-color: #0d0d0d;
+            border: 1px solid #4a1a1a;
+            box-shadow: 0 0 60px rgba(180, 0, 0, 0.05);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .header {
+            background-color: #0a0000;
+            color: #cc4444;
+            padding: 22px 40px 18px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            flex-wrap: wrap;
+            gap: 12px;
+            flex-shrink: 0;
+            border-bottom: 1px solid #2a0a0a;
+        }
+
+        .header-left {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .site-name {
+            font-size: 38px;
+            font-weight: bold;
+            font-family: "黑体", "SimHei", sans-serif;
+            letter-spacing: 8px;
+            color: #cc4444;
+        }
+
+        .site-sub {
+            font-size: 16px;
+            color: #7a2a2a;
+            letter-spacing: 5px;
+            margin-top: 4px;
+            font-family: "宋体", "SimSun", serif;
+        }
+
+        .header-search {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background-color: rgba(255, 255, 255, 0.03);
+            padding: 8px 14px 8px 18px;
+            border-radius: 4px;
+            border: 1px solid #2a0a0a;
+            flex-shrink: 0;
+        }
+
+        .header-search label {
+            color: #7a2a2a;
+            font-size: 18px;
+        }
+
+        .header-search input {
+            background: #0a0000;
+            border: none;
+            padding: 8px 14px;
+            font-size: 16px;
+            width: 240px;
+            font-family: "宋体", "SimSun", serif;
+            border-radius: 2px;
+            outline: none;
+            color: #aa4a4a;
+            border: 1px solid #2a0a0a;
+        }
+
+        .header-search input:focus {
+            border-color: #7a2a2a;
+        }
+
+        .header-search input::placeholder {
+            color: #3a1a1a;
+        }
+
+        .header-search button {
+            background: #0a0000;
+            border: 1px solid #2a0a0a;
+            color: #7a2a2a;
+            padding: 8px 22px;
+            font-size: 16px;
+            cursor: pointer;
+            font-family: "宋体", "SimSun", serif;
+            border-radius: 2px;
+            transition: all 0.15s;
+        }
+
+        .header-search button:hover {
+            background: #1a0000;
+            border-color: #7a2a2a;
+            color: #aa4a4a;
+        }
+
+        .nav {
+            background-color: #0a0000;
+            border-bottom: 2px solid #2a0a0a;
+            display: flex;
+            padding: 0 30px;
+            flex-wrap: wrap;
+            flex-shrink: 0;
+        }
+
+        .nav a {
+            padding: 14px 32px;
+            font-size: 17px;
+            color: #7a2a2a;
+            text-decoration: none;
+            font-family: "黑体", "SimHei", sans-serif;
+            border-right: 1px solid #2a0a0a;
+            transition: color 0.15s;
+            cursor: pointer;
+        }
+
+        .nav a:last-child {
+            border-right: none;
+        }
+
+        .nav a:hover {
+            color: #aa4a4a;
+        }
+
+        .main {
+            padding: 30px 40px 20px 40px;
+            flex: 1;
+        }
+
+        .doc-container {
+            max-width: 820px;
+            margin: 0 auto;
+            background: #0a0000;
+            border: 1px solid #2a0a0a;
+            padding: 40px 48px;
+            border-radius: 4px;
+        }
+
+        .doc-header {
+            text-align: center;
+            border-bottom: 2px solid #2a0a0a;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+        }
+
+        .doc-header h1 {
+            font-size: 24px;
+            font-family: "黑体", "SimHei", sans-serif;
+            color: #cc4444;
+            letter-spacing: 4px;
+        }
+
+        .doc-header .sub {
+            font-size: 14px;
+            color: #4a2a2a;
+            letter-spacing: 2px;
+            margin-top: 4px;
+        }
+
+        .doc-body {
+            font-size: 15px;
+            color: #8a4a4a;
+            line-height: 1.9;
+        }
+
+        .doc-body p {
+            text-indent: 2em;
+            margin-bottom: 12px;
+        }
+
+        .doc-body .status-box {
+            background: #0a0000;
+            border: 1px solid #2a0a0a;
+            border-radius: 4px;
+            padding: 16px 20px;
+            margin: 12px 0;
+            text-align: center;
+            text-indent: 0;
+        }
+
+        .doc-body .status-box .label {
+            font-size: 14px;
+            color: #4a2a2a;
+            letter-spacing: 2px;
+        }
+
+        .doc-body .status-box .value {
+            font-size: 24px;
+            font-weight: bold;
+            font-family: "黑体", "SimHei", sans-serif;
+            color: #7a2a2a;
+            letter-spacing: 4px;
+            margin-top: 4px;
+        }
+
+        .doc-body .status-box .value.fail {
+            color: #8a3a3a;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 24px;
+            font-size: 14px;
+            color: #4a2a2a;
+            text-decoration: none;
+            font-family: "宋体", "SimSun", serif;
+            transition: color 0.15s;
+        }
+
+        .back-link:hover {
+            color: #8a4a4a;
+        }
+
+        .footer {
+            text-align: center;
+            color: #4a2a2a;
+            font-size: 14px;
+            border-top: 1px solid #2a0a0a;
+            padding: 16px 20px 10px 20px;
+            margin-top: 20px;
+            flex-shrink: 0;
+            letter-spacing: 1px;
+        }
+
+        .footer .update {
+            color: #2a0a0a;
+            font-size: 13px;
+        }
+
+        .progress {
+            font-size: 13px;
+            color: #4a2a2a;
+            letter-spacing: 1px;
+            font-family: "宋体", "SimSun", serif;
+        }
+
+        .progress .page-num {
+            color: #4a2a2a;
+            font-size: 13px;
+            font-family: "宋体", "SimHei", sans-serif;
+        }
+
+        .progress .page-total {
+            color: #2a0a0a;
+        }
+
+        @media (max-width: 700px) {
+            .doc-container {
+                padding: 28px 24px;
+            }
+            .main {
+                padding: 20px 24px 16px 24px;
+            }
+            .header-search input {
+                width: 160px;
+                font-size: 15px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .doc-container {
+                padding: 18px 14px;
+            }
+            .doc-header h1 {
+                font-size: 20px;
+            }
+            .doc-body {
+                font-size: 14px;
+            }
+            .doc-body .status-box .value {
+                font-size: 20px;
+            }
+            .main {
+                padding: 14px 14px 12px 14px;
+            }
+            .header {
+                padding: 14px 16px 12px 16px;
+            }
+            .site-name {
+                font-size: 22px;
+                letter-spacing: 2px;
+            }
+            .header-search input {
+                width: 120px;
+                font-size: 14px;
+            }
+            .nav a {
+                padding: 8px 14px;
+                font-size: 13px;
+            }
+            .footer {
+                font-size: 12px;
+                padding: 12px 12px 8px 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+
+        <div class="header">
+            <div class="header-left">
+                <div class="site-name">三里沟惠民网</div>
+                <div class="site-sub">—— 服务三农 · 共建家园 ——</div>
+            </div>
+            <div class="header-search">
+                <label>🔍</label>
+                <input type="text" id="searchInput" placeholder="输入姓名/关键词...">
+                <button onclick="doSearch()">搜索</button>
+            </div>
+        </div>
+
+        <div class="nav">
+            <a href="sanligou_black_yuanyueming.html">主页</a>
+            <a onclick="showClosed()">村务公开</a>
+            <a onclick="showClosed()">通知公告</a>
+            <a onclick="showClosed()">便民服务</a>
+            <a onclick="showClosed()">历史档案</a>
+        </div>
+
+        <div class="main">
+
+            <div class="doc-container">
+
+                <div class="doc-header">
+                    <h1>袁阳 · 高考录取结果</h1>
+                    <div class="sub">1997年 · 三里沟镇教育办公室</div>
+                </div>
+
+                <div class="doc-body">
+
+                    <p>考生姓名：袁阳</p>
+                    <p>考生号：19970428003</p>
+                    <p>报考类别：商科</p>
+
+                    <div class="status-box">
+                        <div class="label">录取状态</div>
+                        <div class="value fail">未录取</div>
+                    </div>
+
+                    <p>备注：该生高考成绩未达到当年本科录取分数线。经核查，其成绩与清河大学录取分数线存在较大差距。</p>
+                    <p style="color:#4a2a2a;font-style:italic;text-indent:0;margin-top:8px;">—— 档案编号：SLG-BLACK-004 · 教育档案 ——</p>
+
+                </div>
+
+                <div style="text-align:center;margin-top:16px;">
+                    <a href="result_black_yuanyang.html" class="back-link">← 返回搜索结果</a>
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="footer">
+            <div class="progress">
+                <span class="page-num">23</span>
+                <span class="page-total">/ 36. 三里沟惠民网 · 档案系统</span>
+            </div>
+            <div style="margin-top:6px;">
+                本网站由三里沟村村委会主办
+                <br>
+                <span class="update">最后更新：2013年6月</span>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="black_search_config.js"></script>
+    <script>
+        function doSearch() {
+            var input = document.getElementById('searchInput');
+            var keyword = input.value.trim();
+
+            if (keyword === '') {
+                alert('请输入关键词');
+                return;
+            }
+
+            // 特殊：搜索“袁月明”跳转到关键词页（injustice）
+            if (keyword === '袁月明') {
+                window.location.href = 'sanligou_dkey2.html';
+                return;
+            }
+
+            // 其他关键词走正常白名单
+            if (blackSearchMap[keyword]) {
+                window.location.href = blackSearchMap[keyword];
+            } else {
+                window.location.href = 'no_result_black.html?q=' + encodeURIComponent(keyword);
+            }
+        }
+
+        document.getElementById('searchInput').addEventListener('keydown', function(e) {
+            if (e.key === 'Enter') {
+                doSearch();
+            }
+        });
+
+        function showClosed() {
+            alert('该栏目内容已封存，暂无法查看。');
+        }
+    </script>
+
+</body>
+</html>

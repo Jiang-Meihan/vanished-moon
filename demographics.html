@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>三里沟村袁姓人口统计 · 三里沟惠民网</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            width: 100%;
+            min-height: 100vh;
+            background-color: #d6dcd9;
+            font-family: "宋体", "SimSun", serif;
+        }
+
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            padding: 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1400px;
+            min-height: 95vh;
+            background-color: #ffffff;
+            border: 1px solid #7a9c8c;
+            box-shadow: 0 0 30px rgba(0, 0, 0, 0.12);
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* ===== 顶部 ===== */
+        .header {
+            background-color: #1a3c5e;
+            color: #ffffff;
+            padding: 22px 40px 18px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            flex-wrap: wrap;
+            gap: 12px;
+            flex-shrink: 0;
+        }
+
+        .header-left {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .site-name {
+            font-size: 38px;
+            font-weight: bold;
+            font-family: "黑体", "SimHei", sans-serif;
+            letter-spacing: 8px;
+            color: #ffffff;
+        }
+
+        .site-sub {
+            font-size: 16px;
+            color: #b8d0dd;
+            letter-spacing: 5px;
+            margin-top: 4px;
+            font-family: "宋体", "SimSun", serif;
+        }
+
+        .header-search {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background-color: rgba(255, 255, 255, 0.10);
+            padding: 8px 14px 8px 18px;
+            border-radius: 4px;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            flex-shrink: 0;
+        }
+
+        .header-search label {
+            color: #c0d8e6;
+            font-size: 18px;
+        }
+
+        .header-search input {
+            background: rgba(255, 255, 255, 0.88);
+            border: none;
+            padding: 8px 14px;
+            font-size: 16px;
+            width: 240px;
+            font-family: "宋体", "SimSun", serif;
+            border-radius: 2px;
+            outline: none;
+        }
+
+        .header-search input:focus {
+            background: #ffffff;
+        }
+
+        .header-search button {
+            background: #b8a88a;
+            border: none;
+            color: #ffffff;
+            padding: 8px 22px;
+            font-size: 16px;
+            cursor: pointer;
+            font-family: "宋体", "SimSun", serif;
+            border-radius: 2px;
+            transition: background 0.15s;
+        }
+
+        .header-search button:hover {
+            background: #a08b6e;
+        }
+
+        /* ===== 导航 ===== */
+        .nav {
+            background-color: #eef3f0;
+            border-bottom: 2px solid #b8cbc0;
+            display: flex;
+            padding: 0 30px;
+            flex-wrap: wrap;
+            flex-shrink: 0;
+        }
+
+        .nav a {
+            padding: 14px 32px;
+            font-size: 17px;
+            color: #1a3c5e;
+            text-decoration: none;
+            font-family: "黑体", "SimHei", sans-serif;
+            border-right: 1px solid #d0ddd6;
+            transition: background 0.15s;
+            cursor: pointer;
+        }
+
+        .nav a:last-child {
+            border-right: none;
+        }
+
+        .nav a:hover {
+            background-color: #d6e3dc;
+        }
+
+        /* ===== 主体 ===== */
+        .main {
+            padding: 30px 40px 20px 40px;
+            flex: 1;
+        }
+
+        .pdf-container {
+            background: #f9f9f6;
+            border: 1px solid #d0ddd6;
+            padding: 40px 50px;
+            border-radius: 4px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+            max-width: 900px;
+            margin: 0 auto;
+            font-family: "宋体", "SimSun", serif;
+            position: relative;
+        }
+
+        .pdf-header {
+            text-align: center;
+            border-bottom: 2px solid #1a3c5e;
+            padding-bottom: 16px;
+            margin-bottom: 24px;
+        }
+
+        .pdf-header h1 {
+            font-size: 24px;
+            font-family: "黑体", "SimHei", sans-serif;
+            color: #1a3c5e;
+            letter-spacing: 4px;
+        }
+
+        .pdf-header .sub {
+            font-size: 14px;
+            color: #7a8f85;
+            margin-top: 4px;
+        }
+
+        .pdf-body table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 15px;
+        }
+
+        .pdf-body th {
+            background-color: #eef3f0;
+            padding: 10px 12px;
+            text-align: left;
+            font-family: "黑体", "SimHei", sans-serif;
+            color: #1a3c5e;
+            border-bottom: 2px solid #b8cbc0;
+        }
+
+        .pdf-body td {
+            padding: 10px 12px;
+            border-bottom: 1px solid #e6ece8;
+            color: #222;
+        }
+
+        .pdf-body tr:hover {
+            background-color: #f3f6f4;
+        }
+
+        .pdf-footer {
+            margin-top: 24px;
+            padding-top: 16px;
+            border-top: 1px solid #d0ddd6;
+            font-size: 13px;
+            color: #7a8f85;
+            text-align: center;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 20px;
+            font-size: 14px;
+            color: #1a3c5e;
+            text-decoration: none;
+            font-family: "宋体", "SimSun", serif;
+        }
+
+        .back-link:hover {
+            text-decoration: underline;
+        }
+
+        .footer {
+            text-align: center;
+            color: #7a8f85;
+            font-size: 14px;
+            border-top: 1px solid #d0ddd6;
+            padding: 16px 20px 10px 20px;
+            margin-top: 20px;
+            flex-shrink: 0;
+            letter-spacing: 1px;
+        }
+
+        .footer .update {
+            color: #b0bdb5;
+            font-size: 13px;
+        }
+
+        .progress {
+            font-size: 13px;
+            color: #7a8f85;
+            letter-spacing: 1px;
+            font-family: "宋体", "SimSun", serif;
+        }
+
+        .progress .page-num {
+           // font-weight: bold;
+            color: #7a8f85;
+            font-size: 13px;
+            font-family: "宋体", "SimHei", sans-serif;
+        }
+
+        .progress .page-total {
+            color: #b0bdb5;
+        }
+
+
+        /* ===== 响应式 ===== */
+        @media (max-width: 900px) {
+            .header {
+                padding: 18px 24px 14px 24px;
+            }
+            .site-name {
+                font-size: 28px;
+                letter-spacing: 4px;
+            }
+            .header-search input {
+                width: 160px;
+                font-size: 15px;
+            }
+            .main {
+                padding: 20px 24px 16px 24px;
+            }
+            .nav a {
+                padding: 10px 20px;
+                font-size: 15px;
+            }
+            .pdf-container {
+                padding: 24px 24px;
+            }
+            .pdf-body table {
+                font-size: 14px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 10px;
+            }
+            .header {
+                flex-direction: column;
+                align-items: stretch;
+                padding: 14px 16px 12px 16px;
+            }
+            .header-search {
+                width: 100%;
+            }
+            .header-search input {
+                flex: 1;
+                width: auto;
+            }
+            .site-name {
+                font-size: 22px;
+                letter-spacing: 2px;
+            }
+            .site-sub {
+                font-size: 13px;
+                letter-spacing: 2px;
+            }
+            .nav {
+                padding: 0 10px;
+            }
+            .nav a {
+                padding: 8px 14px;
+                font-size: 13px;
+                border-right: none;
+            }
+            .main {
+                padding: 14px 14px 12px 14px;
+            }
+            .pdf-container {
+                padding: 16px 14px;
+            }
+            .pdf-header h1 {
+                font-size: 18px;
+            }
+            .pdf-body table {
+                font-size: 13px;
+            }
+            .pdf-body th,
+            .pdf-body td {
+                padding: 6px 8px;
+            }
+            .footer {
+                font-size: 12px;
+                padding: 12px 12px 8px 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+
+        <!-- ===== 顶部 ===== -->
+        <div class="header">
+            <div class="header-left">
+                <div class="site-name">三里沟惠民网</div>
+                <div class="site-sub">—— 服务三农 · 共建家园 ——</div>
+            </div>
+            <div class="header-search">
+                <label>🔍</label>
+                <input type="text" id="searchInput" placeholder="输入姓名/关键词...">
+                <button onclick="doSearch()">搜索</button>
+            </div>
+        </div>
+
+        <!-- ===== 导航 ===== -->
+        <div class="nav">
+            <a href="sanligou_white.html">主页</a>
+            <a onclick="showClosed()">村务公开</a>
+            <a onclick="showClosed()">通知公告</a>
+            <a onclick="showClosed()">便民服务</a>
+            <a href="history.html">历史档案</a>
+        </div>
+
+        <!-- ===== 主体 ===== -->
+        <div class="main">
+
+            <div class="pdf-container">
+
+                <div class="pdf-header">
+                    <h1>三里沟村袁姓人口统计</h1>
+                    <div class="sub">1997年修订版 · 村委会档案室</div>
+                </div>
+
+                                     <div class="pdf-body">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th style="width:18%;">姓名</th>
+                                <th style="width:10%;">性别</th>
+                                <th style="width:14%;">出生年份</th>
+                                <th style="width:16%;">房支</th>
+                                <th style="width:42%;">备注</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>袁正德</td>
+                                <td>男</td>
+                                <td>1948</td>
+                                <td>长房</td>
+                                <td>务农</td>
+                            </tr>
+                            <tr>
+                                <td>刘桂英</td>
+                                <td>女</td>
+                                <td>1952</td>
+                                <td>长房</td>
+                                <td>配偶</td>
+                            </tr>
+                            <tr>
+                                <td>袁建国</td>
+                                <td>男</td>
+                                <td>1973</td>
+                                <td>长房</td>
+                                <td>长子 · 外出务工</td>
+                            </tr>
+                            <tr>
+                                <td>袁建民</td>
+                                <td>男</td>
+                                <td>1976</td>
+                                <td>长房</td>
+                                <td>次子 · 务农</td>
+                            </tr>
+                            <tr>
+                                <td>袁正清</td>
+                                <td>男</td>
+                                <td>1954</td>
+                                <td>二房</td>
+                                <td>村支书</td>
+                            </tr>
+                            <tr>
+                                <td>王秀兰</td>
+                                <td>女</td>
+                                <td>1956</td>
+                                <td>二房</td>
+                                <td>配偶</td>
+                            </tr>
+                            <tr>
+                                <td>袁月明</td>
+                                <td>男</td>
+                                <td>1980</td>
+                                <td>二房</td>
+                                <td>长子 · 1997年考入清河大学</td>
+                            </tr>
+                            <tr>
+                                <td>袁正华</td>
+                                <td>男</td>
+                                <td>1957</td>
+                                <td>三房</td>
+                                <td>村小学教师</td>
+                            </tr>
+                            <tr>
+                                <td>李秀芳</td>
+                                <td>女</td>
+                                <td>1960</td>
+                                <td>三房</td>
+                                <td>配偶</td>
+                            </tr>
+                            <tr>
+                                <td>袁春燕</td>
+                                <td>女</td>
+                                <td>1984</td>
+                                <td>三房</td>
+                                <td>长女 · 就读于县一中</td>
+                            </tr>
+                            <tr>
+                                <td>袁春生</td>
+                                <td>男</td>
+                                <td>1987</td>
+                                <td>三房</td>
+                                <td>次子</td>
+                            </tr>
+                            <tr>
+                                <td>袁正林</td>
+                                <td>男</td>
+                                <td>1960</td>
+                                <td>四房</td>
+                                <td>务农</td>
+                            </tr>
+                            <tr>
+                                <td>赵春梅</td>
+                                <td>女</td>
+                                <td>1963</td>
+                                <td>四房</td>
+                                <td>配偶</td>
+                            </tr>
+                            <tr>
+                                <td>袁海平</td>
+                                <td>男</td>
+                                <td>1988</td>
+                                <td>四房</td>
+                                <td>长子</td>
+                            </tr>
+                            <tr>
+                                <td>袁海芳</td>
+                                <td>女</td>
+                                <td>1991</td>
+                                <td>四房</td>
+                                <td>长女</td>
+                            </tr>
+                            <tr>
+                                <td>袁正和</td>
+                                <td>男</td>
+                                <td>1963</td>
+                                <td>五房</td>
+                                <td>村卫生所医生</td>
+                            </tr>
+                            <tr>
+                                <td>孙凤英</td>
+                                <td>女</td>
+                                <td>1965</td>
+                                <td>五房</td>
+                                <td>配偶 · 村卫生所护士</td>
+                            </tr>
+                            <tr>
+                                <td>袁丽琴</td>
+                                <td>女</td>
+                                <td>1989</td>
+                                <td>五房</td>
+                                <td>长女</td>
+                            </tr>
+                            <tr>
+                                <td>袁志刚</td>
+                                <td>男</td>
+                                <td>1992</td>
+                                <td>五房</td>
+                                <td>长子</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="pdf-footer">
+                    — 本档案共1页 · 1997年12月修订 —
+                </div>
+
+                <div style="text-align:center;margin-top:16px;">
+                    <a href="result_yuanjia.html" class="back-link">← 返回搜索结果</a>
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- ===== 底部 ===== -->
+        <div class="footer">
+    <div class="progress">
+        <span class="page-num">07</span>
+        <span class="page-total">/ 36. 三里沟惠民网 · 档案系统</span>
+    </div>
+    <div style="margin-top:6px;">
+            本网站由三里沟村村委会主办
+            <br>
+            <span class="update">最后更新：2013年6月</span>
+        </div>
+
+    </div>
+
+    <script src="search_config.js"></script>
+    <script>
+        // ===== 导航：网站已关闭 =====
+        function showClosed() {
+            alert('该板块已关闭，暂无法查看。');
+        }
+
+        // ===== 搜索 =====
+        function doSearch() {
+            var input = document.getElementById('searchInput');
+            var keyword = input.value.trim();
+
+            if (keyword === '') {
+                alert('请输入关键词');
+                return;
+            }
+
+            if (searchMap[keyword]) {
+                window.location.href = searchMap[keyword];
+            } else {
+                window.location.href = 'no_result.html?q=' + encodeURIComponent(keyword);
+            }
+        }
+
+        document.getElementById('searchInput').addEventListener('keydown', function(e) {
+            if (e.key === 'Enter') {
+                doSearch();
+            }
+        });
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>彩蛋 · 三里沟惠民网</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            width: 100%;
+            min-height: 100vh;
+            background-color: #e8e4de;
+            font-family: "宋体", "SimSun", serif;
+        }
+
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            padding: 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1400px;
+            min-height: 95vh;
+            background-color: #ffffff;
+            border: 1px solid #c8b898;
+            box-shadow: 0 0 30px rgba(180, 160, 120, 0.12);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .header {
+            background-color: #8a7a5a;
+            color: #ffffff;
+            padding: 22px 40px 18px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            flex-wrap: wrap;
+            gap: 12px;
+            flex-shrink: 0;
+            border-bottom: 1px solid #b8a888;
+        }
+
+        .header-left {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .site-name {
+            font-size: 38px;
+            font-weight: bold;
+            font-family: "黑体", "SimHei", sans-serif;
+            letter-spacing: 8px;
+            color: #f0e8d8;
+        }
+
+        .site-sub {
+            font-size: 16px;
+            color: #d8ccb8;
+            letter-spacing: 5px;
+            margin-top: 4px;
+            font-family: "宋体", "SimSun", serif;
+        }
+
+        .header-search {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background-color: rgba(255, 255, 255, 0.10);
+            padding: 8px 14px 8px 18px;
+            border-radius: 4px;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            flex-shrink: 0;
+        }
+
+        .header-search label {
+            color: #d8ccb8;
+            font-size: 18px;
+        }
+
+        .header-search input {
+            background: rgba(255, 255, 255, 0.88);
+            border: none;
+            padding: 8px 14px;
+            font-size: 16px;
+            width: 240px;
+            font-family: "宋体", "SimSun", serif;
+            border-radius: 2px;
+            outline: none;
+            color: #5a4a3a;
+            border: 1px solid #d8ccb8;
+        }
+
+        .header-search input:focus {
+            border-color: #b8a888;
+        }
+
+        .header-search input::placeholder {
+            color: #c8b8a8;
+        }
+
+        .header-search button {
+            background: #b8a888;
+            border: none;
+            color: #ffffff;
+            padding: 8px 22px;
+            font-size: 16px;
+            cursor: pointer;
+            font-family: "宋体", "SimSun", serif;
+            border-radius: 2px;
+            transition: background 0.15s;
+        }
+
+        .header-search button:hover {
+            background: #a89878;
+        }
+
+        .nav {
+            background-color: #f5f0e8;
+            border-bottom: 2px solid #d8ccb8;
+            display: flex;
+            padding: 0 30px;
+            flex-wrap: wrap;
+            flex-shrink: 0;
+        }
+
+        .nav a {
+            padding: 14px 32px;
+            font-size: 17px;
+            color: #8a7a5a;
+            text-decoration: none;
+            font-family: "黑体", "SimHei", sans-serif;
+            border-right: 1px solid #e0d8cc;
+            transition: background 0.15s;
+            cursor: pointer;
+        }
+
+        .nav a:last-child {
+            border-right: none;
+        }
+
+        .nav a:hover {
+            background-color: #ece4d8;
+        }
+
+        .main {
+            padding: 40px 40px 20px 40px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .egg-container {
+            max-width: 700px;
+            width: 100%;
+            background: #faf8f5;
+            border: 1px solid #e0d8cc;
+            border-radius: 4px;
+            padding: 56px 48px;
+            text-align: center;
+        }
+
+        .egg-container .icon {
+            font-size: 52px;
+            margin-bottom: 16px;
+        }
+
+        .egg-container .title {
+            font-size: 20px;
+            font-family: "黑体", "SimHei", sans-serif;
+            color: #b8a888;
+            letter-spacing: 6px;
+            margin-bottom: 24px;
+        }
+
+        .egg-container .divider-line {
+            width: 40px;
+            height: 1px;
+            background: #e0d8cc;
+            margin: 0 auto 24px auto;
+        }
+
+        .egg-container .egg-text {
+            font-size: 20px;
+            color: #5a4a3a;
+            line-height: 2.4;
+            font-family: "宋体", "SimSun", serif;
+            letter-spacing: 2px;
+        }
+
+        .egg-container .egg-text p {
+            margin-bottom: 12px;
+        }
+
+        .egg-container .egg-text p:last-of-type {
+            margin-bottom: 0;
+        }
+
+        .egg-container .egg-text .highlight {
+            color: #b85a3a;
+            font-weight: bold;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 28px;
+            font-size: 14px;
+            color: #8a7a5a;
+            text-decoration: none;
+            font-family: "宋体", "SimSun", serif;
+            letter-spacing: 2px;
+            transition: color 0.15s;
+        }
+
+        .back-link:hover {
+            color: #5a4a3a;
+        }
+
+        .footer {
+            text-align: center;
+            color: #b8a888;
+            font-size: 14px;
+            border-top: 1px solid #e0d8cc;
+            padding: 16px 20px 10px 20px;
+            margin-top: 10px;
+            flex-shrink: 0;
+            letter-spacing: 1px;
+        }
+
+        .footer .update {
+            color: #d0c8b8;
+            font-size: 13px;
+        }
+
+        .progress {
+            font-size: 13px;
+            color: #b8a888;
+            letter-spacing: 1px;
+            font-family: "宋体", "SimSun", serif;
+        }
+
+        .progress .page-num {
+            color: #b8a888;
+            font-size: 13px;
+            font-family: "宋体", "SimHei", sans-serif;
+        }
+
+        .progress .page-total {
+            color: #d0c8b8;
+        }
+
+        @media (max-width: 700px) {
+            .egg-container {
+                padding: 36px 28px;
+            }
+            .egg-container .egg-text {
+                font-size: 18px;
+                line-height: 2.2;
+            }
+            .main {
+                padding: 24px 24px 16px 24px;
+            }
+            .header-search input {
+                width: 160px;
+                font-size: 15px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .egg-container {
+                padding: 24px 16px;
+            }
+            .egg-container .title {
+                font-size: 16px;
+                letter-spacing: 4px;
+            }
+            .egg-container .egg-text {
+                font-size: 16px;
+                line-height: 2;
+            }
+            .main {
+                padding: 16px 14px 12px 14px;
+            }
+            .header {
+                padding: 14px 16px 12px 16px;
+            }
+            .site-name {
+                font-size: 22px;
+                letter-spacing: 2px;
+            }
+            .header-search input {
+                width: 120px;
+                font-size: 14px;
+            }
+            .nav {
+                padding: 0 10px;
+            }
+            .nav a {
+                padding: 8px 14px;
+                font-size: 13px;
+            }
+            .footer {
+                font-size: 12px;
+                padding: 12px 12px 8px 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+
+        <div class="header">
+            <div class="header-left">
+                <div class="site-name">三里沟惠民网</div>
+                <div class="site-sub">—— 服务三农 · 共建家园 ——</div>
+            </div>
+            <div class="header-search">
+                <label>🔍</label>
+                <input type="text" id="searchInput" placeholder="输入姓名/关键词...">
+                <button onclick="doSearch()">搜索</button>
+            </div>
+        </div>
+
+        <div class="nav">
+            <a href="sanligou_white.html">主页</a>
+            <a onclick="showClosed()">村务公开</a>
+            <a onclick="showClosed()">通知公告</a>
+            <a onclick="showClosed()">便民服务</a>
+            <a onclick="showClosed()">历史档案</a>
+        </div>
+
+        <div class="main">
+
+            <div class="egg-container">
+
+                <div class="icon">❄️</div>
+                <div class="title">— 彩蛋 —</div>
+                <div class="divider-line"></div>
+
+                <div class="egg-text">
+                    <p>谢谢你聆听了我的故事，我的离去不再是悄无声息。</p>
+                    <p>太阳总会升起，月亮也是。</p>
+                    <p style="margin-top:16px;color:#b8a888;">—— 袁月明</p>
+                </div>
+
+                <a href="ending_truth.html" class="back-link">← 返回结局页</a>
+
+            </div>
+
+        </div>
+
+        <div class="footer">
+            <div class="progress">
+                <span class="page-num">36</span>
+                <span class="page-total">/ 36. 三里沟惠民网 · 档案系统</span>
+            </div>
+            <div style="margin-top:6px;">
+                本网站由三里沟村村委会主办
+                <br>
+                <span class="update">最后更新：2013年6月</span>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        //function doSearch() {
+            var input = document.getElementById('searchInput');
+            var keyword = input.value.trim();
+
+            if (keyword === '') {
+                alert('请输入关键词');
+                return;
+            }
+
+            // 彩蛋：结局页搜索“袁月明”跳转彩蛋页
+            if (keyword === '袁月明') {
+                window.location.href = 'easter_egg.html';
+                return;
+            }
+
+            if (blackSearchMap[keyword]) {
+                window.location.href = blackSearchMap[keyword];
+            } else {
+                window.location.href = 'no_result_black.html?q=' + encodeURIComponent(keyword);
+            }
+        }
+
+        document.getElementById('searchInput').addEventListener('keydown', function(e) {
+            if (e.key === 'Enter') {
+                doSearch();
+            }
+        });
+
+        function showClosed() {
+            alert('该板块已关闭，暂无法查看。');
+        }
+    </script>
+
+</body>
+</html>

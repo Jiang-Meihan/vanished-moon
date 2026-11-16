@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>登录 · 三里沟惠民网</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            width: 100%;
+            min-height: 100vh;
+            background-color: #0a0a0a;
+            font-family: "宋体", "SimSun", serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        body {
+            padding: 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 480px;
+            background-color: #0d0d0d;
+            border: 1px solid #4a1a1a;
+            box-shadow: 0 0 60px rgba(180, 0, 0, 0.05);
+            border-radius: 8px;
+            padding: 40px 36px;
+        }
+
+        .login-header {
+            text-align: center;
+            margin-bottom: 32px;
+        }
+
+        .login-header .lock-icon {
+            font-size: 48px;
+            color: #7a2a2a;
+            display: block;
+            margin-bottom: 12px;
+        }
+
+        .login-header h1 {
+            font-size: 24px;
+            font-family: "黑体", "SimHei", sans-serif;
+            color: #cc4444;
+            letter-spacing: 6px;
+        }
+
+        .login-header .sub {
+            font-size: 14px;
+            color: #4a2a2a;
+            letter-spacing: 4px;
+            margin-top: 6px;
+            font-family: "宋体", "SimSun", serif;
+        }
+
+        .login-form {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+
+        .login-form .field {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .login-form .field label {
+            font-size: 14px;
+            color: #7a2a2a;
+            letter-spacing: 2px;
+            font-family: "宋体", "SimSun", serif;
+        }
+
+        .login-form .field input {
+            background: #0a0000;
+            border: 1px solid #2a0a0a;
+            padding: 12px 16px;
+            font-size: 16px;
+            font-family: "宋体", "SimSun", serif;
+            border-radius: 4px;
+            outline: none;
+            color: #aa4a4a;
+            transition: border-color 0.3s;
+            letter-spacing: 1px;
+        }
+
+        .login-form .field input:focus {
+            border-color: #7a2a2a;
+        }
+
+        .login-form .field input::placeholder {
+            color: #2a1a1a;
+            font-size: 14px;
+            letter-spacing: 1px;
+        }
+
+        .login-form .field .field-hint {
+            font-size: 12px;
+            color: #4a2a2a;
+            letter-spacing: 2px;
+            font-family: "宋体", "SimSun", serif;
+            text-align: right;
+            padding-right: 4px;
+        }
+
+        .login-error {
+            font-size: 13px;
+            color: #cc3333;
+            min-height: 24px;
+            text-align: center;
+            letter-spacing: 2px;
+            font-family: "宋体", "SimSun", serif;
+            margin-top: 4px;
+        }
+
+        .login-btn {
+            background: #0a0000;
+            border: 1px solid #4a1a1a;
+            color: #8a3a3a;
+            padding: 14px;
+            font-size: 18px;
+            font-family: "黑体", "SimHei", sans-serif;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            letter-spacing: 6px;
+            margin-top: 4px;
+        }
+
+        .login-btn:hover {
+            background: #1a0000;
+            border-color: #8a3a3a;
+            color: #cc4444;
+            box-shadow: 0 0 30px rgba(180, 0, 0, 0.06);
+        }
+
+        .login-btn:active {
+            transform: scale(0.98);
+        }
+
+        .login-footer {
+            text-align: center;
+            margin-top: 24px;
+        }
+
+        .login-footer a {
+            font-size: 13px;
+            color: #4a2a2a;
+            text-decoration: none;
+            font-family: "宋体", "SimSun", serif;
+            letter-spacing: 2px;
+            transition: color 0.3s;
+        }
+
+        .login-footer a:hover {
+            color: #4a2a2a;
+        }
+
+        @media (max-width: 500px) {
+            .container {
+                padding: 28px 20px;
+            }
+            .login-header h1 {
+                font-size: 20px;
+                letter-spacing: 4px;
+            }
+            .login-header .lock-icon {
+                font-size: 36px;
+            }
+            .login-form .field input {
+                font-size: 15px;
+                padding: 10px 14px;
+            }
+            .login-btn {
+                font-size: 16px;
+                padding: 12px;
+                letter-spacing: 4px;
+            }
+            .login-form .field .field-hint {
+                font-size: 11px;
+            }
+        }
+
+        @media (max-width: 380px) {
+            .container {
+                padding: 20px 14px;
+            }
+            .login-header h1 {
+                font-size: 17px;
+                letter-spacing: 2px;
+            }
+            .login-form .field input {
+                font-size: 14px;
+            }
+            .login-btn {
+                font-size: 14px;
+                letter-spacing: 2px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+
+        <div class="login-header">
+            <span class="lock-icon">🔐</span>
+            <h1>系统登录</h1>
+            <div class="sub">— 三里沟村务档案系统 —</div>
+        </div>
+
+        <form class="login-form" onsubmit="return false;">
+            <div class="field">
+                <label>账号</label>
+                <input type="text" id="usernameInput" placeholder="请输入账号" autofocus>
+                <div class="field-hint">— 我是谁？(拼音大写无空格） —</div>
+            </div>
+            <div class="field">
+                <label>密码</label>
+                <input type="password" id="passwordInput" placeholder="请输入密码">
+                <div class="field-hint">— 冤魂诞生之日（八位数字日期） —</div>
+            </div>
+
+            <div class="login-error" id="loginError"></div>
+
+            <button type="button" class="login-btn" onclick="doLogin()">登 录</button>
+        </form>
+
+        <div class="login-footer">
+            <a href="sanligou_black.html">← 返回首页</a>
+        </div>
+
+    </div>
+
+    <script src="pwd_config.js"></script>
+    <script>
+        function doLogin() {
+            var username = document.getElementById('usernameInput').value.trim();
+            var password = document.getElementById('passwordInput').value.trim();
+            var error = document.getElementById('loginError');
+
+            error.textContent = '';
+
+            if (username === '') {
+                error.textContent = '请输入账号';
+                return;
+            }
+
+            if (password === '') {
+                error.textContent = '请输入密码';
+                return;
+            }
+
+            // 验证账号：YUANYUEMING
+            if (username !== 'YUANYUEMING') {
+                error.textContent = '账号错误，请重新输入';
+                document.getElementById('usernameInput').value = '';
+                document.getElementById('usernameInput').focus();
+                return;
+            }
+
+            // 验证密码：19970821
+            if (password !== '19970821') {
+                error.textContent = '密码错误，请重新输入';
+                document.getElementById('passwordInput').value = '';
+                document.getElementById('passwordInput').focus();
+                return;
+            }
+
+            window.location.href = 'black_transition.html';
+        }
+
+        document.getElementById('usernameInput').addEventListener('keydown', function(e) {
+            if (e.key === 'Enter') {
+                document.getElementById('passwordInput').focus();
+            }
+        });
+
+        document.getElementById('passwordInput').addEventListener('keydown', function(e) {
+            if (e.key === 'Enter') {
+                doLogin();
+            }
+        });
+    </script>
+
+</body>
+</html>

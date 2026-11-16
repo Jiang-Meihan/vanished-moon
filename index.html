@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>三里沟惠民网</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            width: 100%;
+            min-height: 100vh;
+            background-color: #d6dcd9;
+            font-family: "宋体", "SimSun", serif;
+        }
+
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            padding: 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1400px;
+            min-height: 95vh;
+            background-color: #ffffff;
+            border: 1px solid #7a9c8c;
+            box-shadow: 0 0 30px rgba(0, 0, 0, 0.12);
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* ===== 顶部 ===== */
+        .header {
+            background-color: #1a3c5e;
+            color: #ffffff;
+            padding: 22px 40px 18px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            flex-wrap: wrap;
+            gap: 12px;
+            flex-shrink: 0;
+        }
+
+        .header-left {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .site-name {
+            font-size: 38px;
+            font-weight: bold;
+            font-family: "黑体", "SimHei", sans-serif;
+            letter-spacing: 8px;
+            color: #ffffff;
+        }
+
+        .site-sub {
+            font-size: 16px;
+            color: #b8d0dd;
+            letter-spacing: 5px;
+            margin-top: 4px;
+            font-family: "宋体", "SimSun", serif;
+        }
+
+        .header-search {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background-color: rgba(255, 255, 255, 0.10);
+            padding: 8px 14px 8px 18px;
+            border-radius: 4px;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            flex-shrink: 0;
+        }
+
+        .header-search label {
+            color: #c0d8e6;
+            font-size: 18px;
+        }
+
+        .header-search input {
+            background: rgba(255, 255, 255, 0.88);
+            border: none;
+            padding: 8px 14px;
+            font-size: 16px;
+            width: 240px;
+            font-family: "宋体", "SimSun", serif;
+            border-radius: 2px;
+            outline: none;
+        }
+
+        .header-search input:focus {
+            background: #ffffff;
+        }
+
+        .header-search button {
+            background: #b8a88a;
+            border: none;
+            color: #ffffff;
+            padding: 8px 22px;
+            font-size: 16px;
+            cursor: pointer;
+            font-family: "宋体", "SimSun", serif;
+            border-radius: 2px;
+            transition: background 0.15s;
+        }
+
+        .header-search button:hover {
+            background: #a08b6e;
+        }
+
+        /* ===== 导航 ===== */
+        .nav {
+            background-color: #eef3f0;
+            border-bottom: 2px solid #b8cbc0;
+            display: flex;
+            padding: 0 30px;
+            flex-wrap: wrap;
+            flex-shrink: 0;
+        }
+
+        .nav a {
+            padding: 14px 32px;
+            font-size: 17px;
+            color: #1a3c5e;
+            text-decoration: none;
+            font-family: "黑体", "SimHei", sans-serif;
+            border-right: 1px solid #d0ddd6;
+            transition: background 0.15s;
+            cursor: pointer;
+        }
+
+        .nav a:last-child {
+            border-right: none;
+        }
+
+        .nav a:hover {
+            background-color: #d6e3dc;
+        }
+
+        .nav a.active {
+            background-color: #bccfc5;
+            font-weight: bold;
+        }
+
+        /* ===== 新闻轮播 ===== */
+        .news-carousel {
+            padding: 20px 40px 10px 40px;
+            flex-shrink: 0;
+        }
+
+        .news-carousel .section-title {
+            font-size: 20px;
+            font-weight: bold;
+            color: #1a3c5e;
+            font-family: "黑体", "SimHei", sans-serif;
+            border-bottom: 2px solid #d0ddd6;
+            padding-bottom: 8px;
+            margin-bottom: 14px;
+        }
+
+        .carousel-box {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+            background: #f7f9f8;
+            border: 1px solid #d6e0da;
+            padding: 16px 20px;
+            border-radius: 4px;
+            min-height: 200px;
+        }
+
+        .carousel-image {
+            flex: 0 0 280px;
+            height: 180px;
+            background-color: #e0e8e3;
+            border: 1px solid #c8d4cd;
+            border-radius: 3px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            color: #889b91;
+        }
+
+        .carousel-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .carousel-content {
+            flex: 1;
+        }
+
+        .carousel-content h3 {
+            font-size: 20px;
+            color: #1a3c5e;
+            font-family: "黑体", "SimHei", sans-serif;
+            margin-bottom: 6px;
+        }
+
+        .carousel-content .date {
+            color: #7a8f85;
+            font-size: 14px;
+        }
+
+        .carousel-content p {
+            font-size: 15px;
+            color: #333;
+            line-height: 1.7;
+            margin-top: 6px;
+        }
+
+        .carousel-controls {
+            display: flex;
+            gap: 10px;
+            flex-shrink: 0;
+            align-self: flex-end;
+        }
+
+        .carousel-controls button {
+            background: #d6e0da;
+            border: none;
+            padding: 6px 16px;
+            font-size: 18px;
+            cursor: pointer;
+            border-radius: 3px;
+            color: #1a3c5e;
+            transition: background 0.15s;
+            font-family: "宋体", "SimSun", serif;
+        }
+
+        .carousel-controls button:hover {
+            background: #bccfc5;
+        }
+
+        .carousel-dots {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+            margin-left: 12px;
+        }
+
+        .carousel-dots span {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #c8d4cd;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .carousel-dots span.active {
+            background: #1a3c5e;
+        }
+
+        /* ===== 主体 ===== */
+        .main {
+            padding: 10px 40px 20px 40px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .section-title {
+            font-size: 20px;
+            font-weight: bold;
+            color: #1a3c5e;
+            font-family: "黑体", "SimHei", sans-serif;
+            border-bottom: 2px solid #d0ddd6;
+            padding-bottom: 8px;
+            margin-bottom: 14px;
+        }
+
+        .notice-list {
+            list-style: none;
+            padding: 0;
+            margin-bottom: 20px;
+        }
+
+        .notice-list li {
+            padding: 8px 0 8px 22px;
+            border-bottom: 1px dashed #e6ece8;
+            font-size: 16px;
+            color: #222222;
+            line-height: 1.7;
+            position: relative;
+            cursor: pointer;
+            transition: background 0.1s;
+        }
+
+        .notice-list li:hover {
+            background: #f3f6f4;
+        }
+
+        .notice-list li::before {
+            content: "·";
+            position: absolute;
+            left: 2px;
+            color: #7a9c8c;
+            font-weight: bold;
+            font-size: 20px;
+        }
+
+        .notice-list li .date {
+            color: #7a8f85;
+            font-size: 14px;
+            margin-left: 12px;
+        }
+
+        .two-col {
+            display: flex;
+            gap: 50px;
+            flex-wrap: wrap;
+            flex: 1;
+        }
+
+        .two-col .col {
+            flex: 1;
+            min-width: 250px;
+        }
+
+        .two-col .col ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .two-col .col ul li {
+            padding: 7px 0 7px 22px;
+            border-bottom: 1px dashed #e6ece8;
+            font-size: 15px;
+            color: #222222;
+            line-height: 1.7;
+            position: relative;
+            cursor: pointer;
+            transition: background 0.1s;
+        }
+
+        .two-col .col ul li:hover {
+            background: #f3f6f4;
+        }
+
+        .two-col .col ul li::before {
+            content: "·";
+            position: absolute;
+            left: 2px;
+            color: #7a9c8c;
+            font-weight: bold;
+            font-size: 18px;
+        }
+
+        .two-col .col ul li .date {
+            color: #7a8f85;
+            font-size: 13px;
+            margin-left: 10px;
+        }
+
+        .search-hint {
+            text-align: right;
+            font-size: 13px;
+            color: #b0bdb5;
+            margin-top: 6px;
+            padding-right: 4px;
+        }
+
+        .footer {
+            text-align: center;
+            color: #7a8f85;
+            font-size: 14px;
+            border-top: 1px solid #d0ddd6;
+            padding: 16px 20px 10px 20px;
+            margin-top: 10px;
+            flex-shrink: 0;
+            letter-spacing: 1px;
+        }
+
+        .footer .update {
+            color: #b0bdb5;
+            font-size: 13px;
+        }
+
+        .progress {
+            font-size: 13px;
+            color: #7a8f85;
+            letter-spacing: 1px;
+            font-family: "宋体", "SimSun", serif;
+        }
+
+        .progress .page-num {
+            /* font-weight: bold; */
+            color: #7a8f85;
+            font-size: 13px;
+            font-family: "宋体", "SimHei", sans-serif;
+        }
+
+        .progress .page-total {
+            color: #b0bdb5;
+        }
+
+        /* ===== 响应式 ===== */
+        @media (max-width: 900px) {
+            .header {
+                padding: 18px 24px 14px 24px;
+            }
+            .site-name {
+                font-size: 28px;
+                letter-spacing: 4px;
+            }
+            .header-search input {
+                width: 160px;
+                font-size: 15px;
+            }
+            .news-carousel {
+                padding: 14px 24px 10px 24px;
+            }
+            .carousel-box {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            .carousel-image {
+                flex: none;
+                height: 160px;
+                width: 100%;
+            }
+            .carousel-controls {
+                align-self: center;
+                margin-top: 10px;
+            }
+            .main {
+                padding: 10px 24px 16px 24px;
+            }
+            .nav a {
+                padding: 10px 20px;
+                font-size: 15px;
+            }
+            .two-col {
+                gap: 30px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 10px;
+            }
+            .header {
+                flex-direction: column;
+                align-items: stretch;
+                padding: 14px 16px 12px 16px;
+            }
+            .header-search {
+                width: 100%;
+            }
+            .header-search input {
+                flex: 1;
+                width: auto;
+            }
+            .site-name {
+                font-size: 22px;
+                letter-spacing: 2px;
+            }
+            .site-sub {
+                font-size: 13px;
+                letter-spacing: 2px;
+            }
+            .nav {
+                padding: 0 10px;
+            }
+            .nav a {
+                padding: 8px 14px;
+                font-size: 13px;
+                border-right: none;
+            }
+            .news-carousel {
+                padding: 10px 14px 8px 14px;
+            }
+            .carousel-box {
+                padding: 12px;
+                min-height: auto;
+            }
+            .carousel-image {
+                height: 140px;
+            }
+            .carousel-content h3 {
+                font-size: 17px;
+            }
+            .carousel-content p {
+                font-size: 14px;
+            }
+            .main {
+                padding: 10px 14px 12px 14px;
+            }
+            .section-title {
+                font-size: 17px;
+            }
+            .notice-list li {
+                font-size: 14px;
+                padding: 6px 0 6px 18px;
+            }
+            .two-col {
+                flex-direction: column;
+                gap: 6px;
+            }
+            .two-col .col ul li {
+                font-size: 14px;
+            }
+            .footer {
+                font-size: 12px;
+                padding: 12px 12px 8px 12px;
+            }
+            .carousel-dots span {
+                width: 8px;
+                height: 8px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+
+        <!-- ===== 顶部 ===== -->
+        <div class="header">
+            <div class="header-left">
+                <div class="site-name">三里沟惠民网</div>
+                <div class="site-sub">—— 服务三农 · 共建家园 ——</div>
+            </div>
+            <div class="header-search">
+                <label>🔍</label>
+                <input type="text" id="searchInput" placeholder="输入姓名/关键词...">
+                <button onclick="doSearch()">搜索</button>
+            </div>
+        </div>
+
+        <!-- ===== 导航 ===== -->
+        <div class="nav">
+            <a href="sanligou_white.html" class="active">主页</a>
+            <a onclick="showClosed()">村务公开</a>
+            <a onclick="showClosed()">通知公告</a>
+            <a onclick="showClosed()">便民服务</a>
+            <a href="history.html">历史档案</a>
+        </div>
+
+        <!-- ===== 新闻轮播 ===== -->
+        <div class="news-carousel">
+            <div class="section-title">📰 三里沟新闻</div>
+            <div class="carousel-box" id="carouselBox">
+                <div class="carousel-image" id="carouselImage">
+                    <img id="newsImage" src="images/news1.jpg" alt="新闻配图" onerror="this.style.display='none';this.parentElement.innerHTML='📷 图片加载失败'">
+                </div>
+                <div class="carousel-content" id="carouselContent">
+                    <h3 id="newsTitle">三里沟村网站停站通知</h3>
+                    <span class="date" id="newsDate">2013年6月15日</span>
+                    <p id="newsDesc">因村委会办公地点搬迁，本网站将于2013年7月1日起暂停更新。如有事务请联系新办公地址：三里沟村文化大院东侧。</p>
+                </div>
+                <div class="carousel-controls">
+                    <button onclick="prevNews()">‹</button>
+                    <button onclick="nextNews()">›</button>
+                    <div class="carousel-dots" id="carouselDots">
+                        <span class="active" onclick="goToNews(0)"></span>
+                        <span onclick="goToNews(1)"></span>
+                        <span onclick="goToNews(2)"></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== 主体 ===== -->
+        <div class="main">
+
+            <div class="section-title">📢 通知公告</div>
+            <ul class="notice-list">
+                <li onclick="window.location.href='nonghe_list.html'">
+    关于2013年新农合缴费工作的通知 <span class="date">(2013-06-15)                        </span>
+               </li>
+                <li onclick="showLost()">三里沟村通往镇上的路维修完成 <span class="date">(2011-09-03)</span></li>
+                <li onclick="showLost()">村民宅基地确权登记公告 <span class="date">(2009-04-12)</span></li>
+                <li onclick="showLost()">春节前全村开展卫生大扫除 <span class="date">(2008-01-28)</span></li>
+                <li onclick="showLost()">三里沟村自来水改造工程竣工 <span class="date">(2006-07-01)</span></li>
+            </ul>
+
+            <div class="two-col">
+                <div class="col">
+                    <div class="section-title">📋 村务公开</div>
+                    <ul>
+                        <li onclick="showLost()">袁氏祖宅修缮项目资金使用公示 <span class="date">(2004-06-01)</span></li>
+                        <li onclick="showLost()">三里沟村农田水利改造工程 <span class="date">(2001-03-12)</span></li>
+                        <li onclick="showLost()">三里沟村1999年财务收支明细 <span class="date">(2000-01-10)</span></li>
+                    </ul>
+                </div>
+                <div class="col">
+                    <div class="section-title">🛠️ 便民服务</div>
+                    <ul>
+                        <li onclick="showLost()">惠农政策汇编（2010年）</li>
+                        <li onclick="showLost()">农村医保办理指南（2008年）</li>
+                        <li onclick="showLost()">户籍迁移办理流程（2006年）</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="search-hint">
+                * 输入姓名或关键词查询本村历史档案
+            </div>
+
+        </div>
+
+        <!-- ===== 底部 ===== -->
+        <div class="footer">
+            <div class="progress">
+                <span class="page-num">01</span>
+                <span class="page-total">/ 36. 三里沟惠民网 · 档案系统</span>
+            </div>
+            <div style="margin-top:6px;">
+                本网站由三里沟村村委会主办
+                <br>
+                <span class="update">最后更新：2013年6月</span>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="search_config.js"></script>
+    <script>
+        // ===== 新闻数据 =====
+        var newsData = [{
+            title: '三里沟村网站停站通知',
+            date: '2013年6月15日',
+            desc: '因村委会办公地点搬迁，本网站将于2013年7月1日起暂停更新。如有事务请联系新办公地址：三里沟村文化大院东侧。',
+            image: 'images/news1.jpg'
+        }, {
+            title: '占路晒粮危害大，村民需注意',
+            date: '2012年9月22日',
+            desc: '近日秋收，部分村民在主干道晾晒粮食，存在严重交通安全隐患。村委会提醒大家选择合适场地，切勿占道晒粮。',
+            image: 'images/news2.jpg'
+        }, {
+            title: '三里沟村新景象：绿水青山就是金山银山',
+            date: '2012年5月10日',
+            desc: '近年来三里沟村大力整治村容村貌，清理河道、硬化路面、修建广场，村民生活环境得到显著改善。',
+            image: 'images/news3.jpg'
+        }];
+
+        var currentNews = 0;
+
+        function updateCarousel(index) {
+            var data = newsData[index];
+            document.getElementById('newsTitle').textContent = data.title;
+            document.getElementById('newsDate').textContent = data.date;
+            document.getElementById('newsDesc').textContent = data.desc;
+
+            var img = document.getElementById('newsImage');
+            img.src = data.image;
+            img.onerror = function() {
+                this.style.display = 'none';
+                this.parentElement.innerHTML = '📷 图片加载失败';
+            };
+            img.style.display = 'block';
+
+            var dots = document.querySelectorAll('.carousel-dots span');
+            dots.forEach(function(dot, i) {
+                dot.classList.toggle('active', i === index);
+            });
+        }
+
+        function nextNews() {
+            currentNews = (currentNews + 1) % newsData.length;
+            updateCarousel(currentNews);
+        }
+
+        function prevNews() {
+            currentNews = (currentNews - 1 + newsData.length) % newsData.length;
+            updateCarousel(currentNews);
+        }
+
+        function goToNews(index) {
+            currentNews = index;
+            updateCarousel(currentNews);
+        }
+
+        // ===== 自动轮播 =====
+        setInterval(nextNews, 6000);
+
+        // ===== 导航：网站已关闭 =====
+        function showClosed() {
+            alert('该板块已关闭，暂无法查看。');
+        }
+
+        // ===== 通知点击：数据已丢失 =====
+        function showLost() {
+            alert('该数据已丢失，暂无法查看。');
+        }
+
+        // ===== 搜索 =====
+        function doSearch() {
+            var input = document.getElementById('searchInput');
+            var keyword = input.value.trim();
+
+            if (keyword === '') {
+                alert('请输入关键词');
+                return;
+            }
+
+            if (searchMap[keyword]) {
+                window.location.href = searchMap[keyword];
+            } else {
+                window.location.href = 'no_result.html?q=' + encodeURIComponent(keyword);
+            }
+        }
+
+        document.getElementById('searchInput').addEventListener('keydown', function(e) {
+            if (e.key === 'Enter') {
+                doSearch();
+            }
+        });
+    </script>
+
+</body>
+</html>

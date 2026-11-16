@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>三里沟惠民网</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            width: 100%;
+            min-height: 100vh;
+            background-color: #000000;
+            font-family: "宋体", "SimSun", serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        body {
+            padding: 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1400px;
+            min-height: 95vh;
+            background-color: #000000;
+            border: 1px solid #1a0a0a;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            position: relative;
+        }
+
+        .url-text {
+            font-size: 160px;
+            font-weight: bold;
+            font-family: "黑体", "SimHei", sans-serif;
+            color: #cc2222;
+            letter-spacing: 40px;
+            text-shadow: 0 0 60px rgba(200, 30, 30, 0.15);
+            user-select: none;
+        }
+
+        .sub-hint {
+            font-size: 14px;
+            color: #1a0505;
+            letter-spacing: 4px;
+            margin-top: 40px;
+            font-family: "宋体", "SimSun", serif;
+            animation: flicker 4s ease-in-out infinite alternate;
+        }
+
+        @keyframes flicker {
+            0% { opacity: 0.3; }
+            100% { opacity: 0.7; }
+        }
+
+        /* ===== 返回键 ===== */
+        .back-btn {
+            position: absolute;
+            bottom: 50px;
+            right: 50px;
+            background: none;
+            border: 1px solid #1a0a0a;
+            color: #2a0a0a;
+            padding: 8px 20px;
+            font-size: 14px;
+            font-family: "宋体", "SimSun", serif;
+            cursor: pointer;
+            border-radius: 2px;
+            transition: all 0.3s ease;
+            letter-spacing: 2px;
+        }
+
+        .back-btn:hover {
+            border-color: #3a0a0a;
+            color: #4a1a1a;
+        }
+
+        @media (max-width: 700px) {
+            .url-text {
+                font-size: 80px;
+                letter-spacing: 24px;
+            }
+            .back-btn {
+                bottom: 30px;
+                right: 30px;
+                padding: 6px 16px;
+                font-size: 13px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .url-text {
+                font-size: 48px;
+                letter-spacing: 16px;
+            }
+            .sub-hint {
+                font-size: 12px;
+                margin-top: 24px;
+            }
+            .back-btn {
+                bottom: 20px;
+                right: 20px;
+                padding: 4px 12px;
+                font-size: 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="url-text">URL</div>
+        <div class="sub-hint">◆ 三里沟村务档案室 · 加密存档 ◆</div>
+        <button class="back-btn" onclick="window.location.href='sanligou_white.html'">← 返回</button>
+    </div>
+
+</body>
+</html>

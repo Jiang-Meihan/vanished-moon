@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>三里沟惠民网</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            width: 100%;
+            min-height: 100vh;
+            background-color: #000000;
+            font-family: "宋体", "SimSun", serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        body {
+            padding: 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 820px;
+            min-height: 60vh;
+            background-color: #000000;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            gap: 24px;
+            animation: fadeIn 1.5s ease;
+        }
+
+        @keyframes fadeIn {
+            0% { opacity: 0; }
+            100% { opacity: 1; }
+        }
+
+        .main-text {
+            font-size: 36px;
+            font-weight: bold;
+            font-family: "黑体", "SimHei", sans-serif;
+            color: #cc0000;
+            letter-spacing: 6px;
+            line-height: 1.6;
+            text-shadow: 0 0 60px rgba(200, 0, 0, 0.08);
+            animation: pulse 3s ease-in-out infinite alternate;
+        }
+
+        @keyframes pulse {
+            0% { text-shadow: 0 0 30px rgba(200, 0, 0, 0.05); }
+            100% { text-shadow: 0 0 80px rgba(200, 0, 0, 0.15); }
+        }
+
+        .sub-text {
+            font-size: 18px;
+            color: #4a2a2a;
+            letter-spacing: 4px;
+            font-family: "宋体", "SimSun", serif;
+            animation: subFade 4s ease-in-out infinite alternate;
+        }
+
+        @keyframes subFade {
+            0% { opacity: 0.3; }
+            100% { opacity: 0.8; }
+        }
+
+        .loading-dots {
+            font-size: 28px;
+            color: #2a0a0a;
+            letter-spacing: 8px;
+            margin-top: 8px;
+            animation: dotFade 1.5s ease-in-out infinite;
+        }
+
+        @keyframes dotFade {
+            0% { opacity: 0.2; }
+            50% { opacity: 0.8; }
+            100% { opacity: 0.2; }
+        }
+
+        @media (max-width: 600px) {
+            .main-text {
+                font-size: 24px;
+                letter-spacing: 4px;
+            }
+            .sub-text {
+                font-size: 15px;
+                letter-spacing: 3px;
+            }
+            .loading-dots {
+                font-size: 22px;
+            }
+        }
+
+        @media (max-width: 400px) {
+            .main-text {
+                font-size: 18px;
+                letter-spacing: 2px;
+            }
+            .sub-text {
+                font-size: 13px;
+                letter-spacing: 2px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="main-text">你躲不掉我，<br>因为冤魂无处不在。</div>
+        <div class="main-text">试着搜寻我吧，你将知晓一切。</div>
+        <div class="loading-dots">◆ ◆ ◆</div>
+    </div>
+
+    <script>
+        // 3.5秒后自动跳转到可搜索页面
+        setTimeout(function() {
+            window.location.href = 'sanligou_black_yuanyueming.html';
+        }, 5000);
+    </script>
+
+</body>
+</html>

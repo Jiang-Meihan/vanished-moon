@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>三里沟惠民网</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            width: 100%;
+            min-height: 100vh;
+            background: linear-gradient(145deg, #e6f5ff 0%, #b3e0ff 40%, #80d4ff 100%);
+            font-family: "宋体", "SimSun", serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        /* ===== 漂浮小爪印 ===== */
+        .paw-prints {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .paw {
+            position: absolute;
+            font-size: 28px;
+            opacity: 0.2;
+            animation: floatPaw linear infinite;
+            user-select: none;
+        }
+
+        .paw:nth-child(1) { left: 8%; top: 10%; animation-duration: 9s; animation-delay: 0s; font-size: 32px; }
+        .paw:nth-child(2) { left: 20%; top: 70%; animation-duration: 11s; animation-delay: 2s; font-size: 24px; }
+        .paw:nth-child(3) { left: 35%; top: 5%; animation-duration: 8s; animation-delay: 1s; font-size: 36px; }
+        .paw:nth-child(4) { left: 50%; top: 80%; animation-duration: 10s; animation-delay: 3s; font-size: 20px; }
+        .paw:nth-child(5) { left: 65%; top: 15%; animation-duration: 7s; animation-delay: 0.5s; font-size: 30px; }
+        .paw:nth-child(6) { left: 78%; top: 60%; animation-duration: 12s; animation-delay: 2.5s; font-size: 26px; }
+        .paw:nth-child(7) { left: 90%; top: 30%; animation-duration: 8.5s; animation-delay: 1.5s; font-size: 34px; }
+        .paw:nth-child(8) { left: 45%; top: 45%; animation-duration: 13s; animation-delay: 4s; font-size: 18px; }
+
+        @keyframes floatPaw {
+            0% { transform: translateY(0) rotate(0deg) scale(1); opacity: 0.15; }
+            50% { transform: translateY(-30px) rotate(10deg) scale(1.1); opacity: 0.3; }
+            100% { transform: translateY(0) rotate(0deg) scale(1); opacity: 0.15; }
+        }
+
+        /* ===== 闪烁小星星 ===== */
+        .stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        .star {
+            position: absolute;
+            font-size: 16px;
+            animation: twinkleStar 2.5s ease-in-out infinite alternate;
+            user-select: none;
+        }
+
+        .star:nth-child(1) { top: 12%; left: 15%; animation-delay: 0s; font-size: 20px; }
+        .star:nth-child(2) { top: 25%; right: 18%; animation-delay: 0.8s; font-size: 14px; }
+        .star:nth-child(3) { top: 55%; left: 8%; animation-delay: 1.5s; font-size: 18px; }
+        .star:nth-child(4) { top: 70%; right: 12%; animation-delay: 0.4s; font-size: 12px; }
+        .star:nth-child(5) { top: 40%; left: 50%; animation-delay: 2.2s; font-size: 16px; }
+        .star:nth-child(6) { top: 85%; left: 30%; animation-delay: 1.1s; font-size: 18px; }
+        .star:nth-child(7) { top: 10%; left: 75%; animation-delay: 0.6s; font-size: 14px; }
+        .star:nth-child(8) { top: 60%; left: 85%; animation-delay: 1.8s; font-size: 12px; }
+
+        @keyframes twinkleStar {
+            0% { opacity: 0.2; transform: scale(0.8) rotate(-5deg); }
+            100% { opacity: 0.9; transform: scale(1.2) rotate(5deg); }
+        }
+
+        /* ===== 主容器 ===== */
+        .container {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            max-width: 550px;
+            width: 100%;
+            padding: 40px 36px 44px 36px;
+            background: rgba(255, 255, 255, 0.45);
+            backdrop-filter: blur(6px);
+            border-radius: 32px;
+            box-shadow: 0 8px 60px rgba(70, 180, 255, 0.10);
+            border: 2px solid rgba(255, 255, 255, 0.4);
+            animation: popIn 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        @keyframes popIn {
+            0% { opacity: 0; transform: scale(0.8) rotate(-2deg); }
+            100% { opacity: 1; transform: scale(1) rotate(0deg); }
+        }
+
+        .container .cat-icon {
+            font-size: 48px;
+            display: block;
+            margin-bottom: 4px;
+            animation: bounceCat 2s ease-in-out infinite;
+        }
+
+        @keyframes bounceCat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+
+        /* ===== 大图 ===== */
+        .image-wrapper {
+            width: 100%;
+            max-width: 360px;
+            margin: 0 auto 12px auto;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 4px 30px rgba(70, 180, 255, 0.10);
+            border: 3px solid rgba(255, 255, 255, 0.5);
+            aspect-ratio: 1 / 1;
+            background: #e6f5ff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .image-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .image-wrapper .placeholder {
+            font-size: 14px;
+            color: #7ab0cc;
+            letter-spacing: 2px;
+            font-family: "宋体", "SimSun", serif;
+            text-align: center;
+            line-height: 1.6;
+        }
+
+        .image-wrapper .placeholder .big-icon {
+            font-size: 72px;
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        .container .main-text {
+            font-size: 28px;
+            font-family: "黑体", "SimHei", sans-serif;
+            color: #4a8aaa;
+            letter-spacing: 4px;
+            margin: 6px 0 2px 0;
+            text-shadow: 0 0 30px rgba(70, 180, 255, 0.08);
+        }
+
+        .container .main-text .highlight-blue {
+            color: #3a8aaa;
+        }
+
+        .container .sub-text {
+            font-size: 14px;
+            font-family: "宋体", "SimSun", serif;
+            color: #7ab0cc;
+            letter-spacing: 4px;
+            margin-bottom: 4px;
+        }
+
+        .container .divider {
+            width: 60px;
+            height: 2px;
+            background: linear-gradient(to right, transparent, #80c8e8, transparent);
+            margin: 10px auto 12px auto;
+        }
+
+        .container .message {
+            font-size: 16px;
+            font-family: "楷体", "KaiTi", serif;
+            color: #5a8aaa;
+            line-height: 2;
+            letter-spacing: 2px;
+        }
+
+        .container .message .highlight {
+            color: #3a8aaa;
+            font-weight: bold;
+        }
+
+        .container .message .highlight-cat {
+            color: #7ac0d8;
+            font-weight: bold;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 18px;
+            padding: 8px 28px;
+            background: rgba(70, 180, 255, 0.08);
+            border: 1px solid rgba(70, 180, 255, 0.15);
+            border-radius: 30px;
+            font-size: 14px;
+            font-family: "宋体", "SimSun", serif;
+            color: #6aa0c0;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            letter-spacing: 2px;
+        }
+
+        .back-link:hover {
+            background: rgba(70, 180, 255, 0.15);
+            border-color: #80c8e8;
+            transform: scale(1.02);
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 28px 20px 32px 20px;
+                margin: 16px;
+                border-radius: 24px;
+            }
+            .container .main-text {
+                font-size: 22px;
+                letter-spacing: 3px;
+            }
+            .container .cat-icon {
+                font-size: 36px;
+            }
+            .container .message {
+                font-size: 15px;
+                line-height: 1.9;
+            }
+            .image-wrapper {
+                max-width: 260px;
+            }
+            .image-wrapper .placeholder .big-icon {
+                font-size: 48px;
+            }
+        }
+
+        @media (max-width: 400px) {
+            .container .main-text {
+                font-size: 18px;
+                letter-spacing: 2px;
+            }
+            .container .message {
+                font-size: 14px;
+            }
+            .image-wrapper {
+                max-width: 200px;
+            }
+            .back-link {
+                font-size: 13px;
+                padding: 6px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== 漂浮小爪印 ===== -->
+    <div class="paw-prints">
+        <span class="paw">🐾</span>
+        <span class="paw">🐾</span>
+        <span class="paw">🐾</span>
+        <span class="paw">🐾</span>
+        <span class="paw">🐾</span>
+        <span class="paw">🐾</span>
+        <span class="paw">🐾</span>
+        <span class="paw">🐾</span>
+    </div>
+
+    <!-- ===== 闪烁小星星 ===== -->
+    <div class="stars">
+        <span class="star">✦</span>
+        <span class="star">✧</span>
+        <span class="star">✦</span>
+        <span class="star">✧</span>
+        <span class="star">✦</span>
+        <span class="star">✧</span>
+        <span class="star">✦</span>
+        <span class="star">✧</span>
+    </div>
+
+    <div class="container">
+
+        <span class="cat-icon">🐱</span>
+
+        <div class="image-wrapper">
+            <img src="images/image_guoluoya.jpg" alt="郭珞雅" onerror="this.style.display='none';this.parentElement.innerHTML='<div class=placeholder><span class=big-icon>🌸</span>图片加载失败<br>请将 image_guoluoya.jpg 放入 images 文件夹</div>'">
+        </div>
+
+        <div class="main-text">
+            <span class="highlight-blue">猫猫</span> &amp; <span class="highlight-blue">洛天依</span>
+        </div>
+        <div class="sub-text">— 99 —</div>
+        <div class="divider"></div>
+        <div class="message">
+            <span class="highlight-cat">🐾 猫猫</span> 和 <span class="highlight">洛天依</span> 要一直一直在一起 💕
+        </div>
+
+        <a href="sanligou_white.html" class="back-link">← 回到三里沟惠民网</a>
+
+    </div>
+
+</body>
+</html>

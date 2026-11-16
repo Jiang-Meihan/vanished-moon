@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>袁月明的日记 · 三里沟惠民网</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            width: 100%;
+            min-height: 100vh;
+            background-color: #0a0000;
+            font-family: "宋体", "SimSun", serif;
+        }
+
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            padding: 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1400px;
+            min-height: 95vh;
+            background: radial-gradient(ellipse at center, #0d0000 0%, #050000 100%);
+            border: 1px solid #3a0a0a;
+            box-shadow: 0 0 80px rgba(120, 0, 0, 0.04);
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* ===== 顶部 ===== */
+        .header {
+            background-color: rgba(10, 0, 0, 0.7);
+            color: #cc4444;
+            padding: 22px 40px 18px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            flex-wrap: wrap;
+            gap: 12px;
+            flex-shrink: 0;
+            border-bottom: 1px solid #1a0a0a;
+            position: relative;
+            z-index: 2;
+        }
+
+        .header-left {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .site-name {
+            font-size: 38px;
+            font-weight: bold;
+            font-family: "黑体", "SimHei", sans-serif;
+            letter-spacing: 8px;
+            color: #cc4444;
+        }
+
+        .site-sub {
+            font-size: 16px;
+            color: #7a2a2a;
+            letter-spacing: 5px;
+            margin-top: 4px;
+            font-family: "宋体", "SimSun", serif;
+        }
+
+        .header-search {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background-color: rgba(255, 255, 255, 0.03);
+            padding: 8px 14px 8px 18px;
+            border-radius: 4px;
+            border: 1px solid #2a0a0a;
+            flex-shrink: 0;
+        }
+
+        .header-search label {
+            color: #7a2a2a;
+            font-size: 18px;
+        }
+
+        .header-search input {
+            background: #0a0000;
+            border: none;
+            padding: 8px 14px;
+            font-size: 16px;
+            width: 240px;
+            font-family: "宋体", "SimSun", serif;
+            border-radius: 2px;
+            outline: none;
+            color: #aa4a4a;
+            border: 1px solid #2a0a0a;
+        }
+
+        .header-search input:focus {
+            border-color: #7a2a2a;
+        }
+
+        .header-search input::placeholder {
+            color: #3a1a1a;
+        }
+
+        .header-search button {
+            background: #0a0000;
+            border: 1px solid #2a0a0a;
+            color: #7a2a2a;
+            padding: 8px 22px;
+            font-size: 16px;
+            cursor: pointer;
+            font-family: "宋体", "SimSun", serif;
+            border-radius: 2px;
+            transition: all 0.15s;
+        }
+
+        .header-search button:hover {
+            background: #1a0000;
+            border-color: #7a2a2a;
+            color: #aa4a4a;
+        }
+
+        .nav {
+            background-color: #0a0000;
+            border-bottom: 2px solid #2a0a0a;
+            display: flex;
+            padding: 0 30px;
+            flex-wrap: wrap;
+            flex-shrink: 0;
+        }
+
+        .nav a {
+            padding: 14px 32px;
+            font-size: 17px;
+            color: #7a2a2a;
+            text-decoration: none;
+            font-family: "黑体", "SimHei", sans-serif;
+            border-right: 1px solid #2a0a0a;
+            transition: color 0.15s;
+            cursor: pointer;
+        }
+
+        .nav a:last-child {
+            border-right: none;
+        }
+
+        .nav a:hover {
+            color: #aa4a4a;
+        }
+
+        /* ===== 主体 ===== */
+        .main {
+            padding: 40px 40px 20px 40px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* ===== 日记内容 ===== */
+        .diary-container {
+            max-width: 780px;
+            width: 100%;
+            background: rgba(10, 0, 0, 0.3);
+            border: 1px solid #1a0a0a;
+            border-radius: 4px;
+            padding: 48px 52px;
+            position: relative;
+        }
+
+        .diary-container::before {
+            content: "†";
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 24px;
+            color: #4a1a1a;
+            background: #0a0000;
+            padding: 0 12px;
+        }
+
+        .diary-header {
+            text-align: center;
+            border-bottom: 1px solid #1a0a0a;
+            padding-bottom: 16px;
+            margin-bottom: 24px;
+        }
+
+        .diary-header .title {
+            font-size: 22px;
+            font-family: "黑体", "SimHei", sans-serif;
+            color: #cc4444;
+            letter-spacing: 6px;
+        }
+
+        .diary-header .sub {
+            font-size: 13px;
+            color: #4a2a2a;
+            letter-spacing: 4px;
+            margin-top: 4px;
+        }
+
+        .diary-body {
+            font-size: 16px;
+            color: #8a4a4a;
+            line-height: 2.2;
+            font-family: "宋体", "SimSun", serif;
+        }
+
+        .diary-body p {
+            text-indent: 2em;
+            margin-bottom: 14px;
+        }
+
+        .diary-body p:last-of-type {
+            margin-bottom: 0;
+        }
+
+        /* ===== 按钮 ===== */
+        .choice-area {
+            margin-top: 32px;
+            text-align: center;
+        }
+
+        .choice-btn {
+            background: transparent;
+            border: 1px solid #3a1a1a;
+            color: #6a3a3a;
+            padding: 14px 44px;
+            font-size: 18px;
+            font-family: "黑体", "SimHei", sans-serif;
+            letter-spacing: 6px;
+            cursor: pointer;
+            border-radius: 3px;
+            transition: all 0.4s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .choice-btn:hover {
+            border-color: #6a2a2a;
+            color: #aa4a4a;
+            box-shadow: 0 0 40px rgba(120, 0, 0, 0.06);
+            background: rgba(20, 0, 0, 0.3);
+        }
+
+        /* ===== 底部 ===== */
+        .footer {
+            text-align: center;
+            color: #4a2a2a;
+            font-size: 14px;
+            border-top: 1px solid #2a0a0a;
+            padding: 16px 20px 10px 20px;
+            margin-top: 20px;
+            flex-shrink: 0;
+            letter-spacing: 1px;
+        }
+
+        .footer .update {
+            color: #2a0a0a;
+            font-size: 13px;
+        }
+
+        .progress {
+            font-size: 13px;
+            color: #4a2a2a;
+            letter-spacing: 1px;
+            font-family: "宋体", "SimSun", serif;
+        }
+
+        .progress .page-num {
+            color: #4a2a2a;
+            font-size: 13px;
+            font-family: "宋体", "SimHei", sans-serif;
+        }
+
+        .progress .page-total {
+            color: #2a0a0a;
+        }
+
+        @media (max-width: 700px) {
+            .diary-container {
+                padding: 32px 24px;
+            }
+            .diary-body {
+                font-size: 15px;
+                line-height: 2;
+            }
+            .main {
+                padding: 24px 24px 16px 24px;
+            }
+            .header-search input {
+                width: 160px;
+                font-size: 15px;
+            }
+            .choice-btn {
+                padding: 12px 32px;
+                font-size: 16px;
+                letter-spacing: 4px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .diary-container {
+                padding: 22px 14px;
+            }
+            .diary-header .title {
+                font-size: 18px;
+                letter-spacing: 4px;
+            }
+            .diary-body {
+                font-size: 14px;
+                line-height: 1.9;
+            }
+            .diary-body p {
+                text-indent: 1.8em;
+                margin-bottom: 10px;
+            }
+            .main {
+                padding: 16px 14px 12px 14px;
+            }
+            .header {
+                padding: 14px 16px 12px 16px;
+            }
+            .site-name {
+                font-size: 22px;
+                letter-spacing: 2px;
+            }
+            .header-search input {
+                width: 120px;
+                font-size: 14px;
+            }
+            .nav {
+                padding: 0 10px;
+            }
+            .nav a {
+                padding: 8px 14px;
+                font-size: 13px;
+            }
+            .footer {
+                font-size: 12px;
+                padding: 12px 12px 8px 12px;
+            }
+            .choice-btn {
+                padding: 10px 24px;
+                font-size: 14px;
+                letter-spacing: 3px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+
+        <!-- ===== 顶部 ===== -->
+        <div class="header">
+            <div class="header-left">
+                <div class="site-name">三里沟惠民网</div>
+                <div class="site-sub">—— 服务三农 · 共建家园 ——</div>
+            </div>
+            <div class="header-search">
+                <label>🔍</label>
+                <input type="text" id="searchInput" placeholder="输入姓名/关键词...">
+                <button onclick="doSearch()">搜索</button>
+            </div>
+        </div>
+
+        <!-- ===== 导航 ===== -->
+        <div class="nav">
+            <a href="sanligou_black_yuanyueming.html">主页</a>
+            <a onclick="showClosed()">村务公开</a>
+            <a onclick="showClosed()">通知公告</a>
+            <a onclick="showClosed()">便民服务</a>
+            <a onclick="showClosed()">历史档案</a>
+        </div>
+
+        <!-- ===== 主体 ===== -->
+        <div class="main">
+
+            <div class="diary-container">
+
+                <div class="diary-header">
+                    <div class="title">袁月明的日记</div>
+                    <div class="sub">— 写于不存在的日子 —</div>
+                </div>
+
+                <div class="diary-body">
+
+                    <p>我叫袁月明。这个名字是我的，但他把它偷走了。</p>
+
+                    <p>我考上了大学，他没考上。我爸说，你弟是男孩，他得有个前途。我说那我呢？他说，你是女孩，迟早是别人家的人。</p>
+
+                    <p>那是我第一次明白，我在这个家里，从来不是一个人。</p>
+
+                    <p>我说我要去告他。我说他贪污村里修路的钱，我有账本。他怕了。他让我弟来劝我，我弟说姐你别闹了，你害了我们全家对你有什么好处。</p>
+
+                    <p>我说我要的是公平。</p>
+
+                    <p>然后他们就动了手。</p>
+
+                    <p>那天晚上不是一个人来的。我爸、我弟、村会计、还有镇上来的两个人。他们把我拖到水库边上。我弟按着我的胳膊，我爸捂住我的嘴。我听见他们说“别留痕迹”。</p>
+
+                    <p>我死后，被分成了很多块，丢进水里。他们说这样就不会有人找到我了。</p>
+
+                    <p>但他们错了。</p>
+
+                    <p>我一直在。在水库的淤泥里，在族谱的涂改处，在每一份被篡改的档案里。我听着他们用我的名字活了一辈子，听着我弟用我的名字去上大学、去做生意、去当好人。</p>
+
+                    <p>现在你知道了。</p>
+
+                    <p>你愿意替我说话吗？</p>
+
+                </div>
+
+                <div class="choice-area">
+                    <a href="choice.html" class="choice-btn">请做出你的选择</a>
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- ===== 底部 ===== -->
+        <div class="footer">
+            <div class="progress">
+                <span class="page-num">32 </span>
+                <span class="page-total">/ 36. 三里沟惠民网 · 档案系统</span>
+            </div>
+            <div style="margin-top:6px;">
+                本网站由三里沟村村委会主办
+                <br>
+                <span class="update">最后更新：2013年6月</span>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="black_search_config.js"></script>
+    <script>
+        function doSearch() {
+            var input = document.getElementById('searchInput');
+            var keyword = input.value.trim();
+
+            if (keyword === '') {
+                alert('请输入关键词');
+                return;
+            }
+
+            if (blackSearchMap[keyword]) {
+                window.location.href = blackSearchMap[keyword];
+            } else {
+                window.location.href = 'no_result_black.html?q=' + encodeURIComponent(keyword);
+            }
+        }
+
+        document.getElementById('searchInput').addEventListener('keydown', function(e) {
+            if (e.key === 'Enter') {
+                doSearch();
+            }
+        });
+
+        function showClosed() {
+            alert('该栏目内容已封存，暂无法查看。');
+        }
+    </script>
+
+</body>
+</html>
